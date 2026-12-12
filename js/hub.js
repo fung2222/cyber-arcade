@@ -616,6 +616,17 @@ function render() {
 // Respects prefers-reduced-motion (no video autoplay).
 const coarsePointer = () => typeof matchMedia === 'function'
   && (matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches);
+// Phones: do not autoplay a preview on first paint (that downloaded ~630 KB before
+// the user did anything). Center-card previews only start after a real gesture.
+let interactionSeen = false;
+['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'].forEach((ev) => {
+  try { window.addEventListener(ev, () => { interactionSeen = true; }, { once: true, passive: true }); } catch { /* */ }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { stopActivePreview(); }
+  else { interactionSeen = false; } // returning to the tab must not resume silently
+});
+window.addEventListener('pagehide', () => stopActivePreview());
 let activePreviewCard = null;
 let stickyPreview = false; // set by touch/coarse activate; cleared on mouse leave or re-render
 const previewCtl = new WeakMap(); // card → { play, stop, activate }
@@ -637,18 +648,41 @@ function wirePreview(card, game) {
   const fig = card.querySelector('.thumb');
   const hasVideo = !!(fig && fig.classList.contains('has-preview') && fig.querySelector('video'));
   const vid = hasVideo ? fig.querySelector('video') : null;
-  let playing = false;
+  // Preview sources are kept in the DOM (preload=none) but the decoded buffer is
+  // dropped ~2s after the card stops being previewed, so long browsing on Android
+  // does not pin dozens of seconds of decoded video in memory.
+  const sources = vid ? [...vid.querySelectorAll('source')] : [];
+  const savedSrc = sources.map((s) => s.getAttribute('src'));
+  let playing = false, releaseT = 0, detached = false;
+  const detach = () => {
+    if (!vid || playing || detached) return;
+    try { if (!vid.buffered || !vid.buffered.length) return; } catch { return; }
+    try { vid.pause(); } catch { /* */ }
+    sources.forEach((s) => s.removeAttribute('src'));
+    detached = true;
+    try { vid.load(); } catch { /* */ } // free buffer, poster stays visible
+  };
+  const attach = () => {
+    if (!vid || !detached) return;
+    sources.forEach((s, i) => { if (savedSrc[i]) s.setAttribute('src', savedSrc[i]); });
+    detached = false;
+    try { vid.load(); } catch { /* */ }
+  };
   const playVideo = () => {
     if (!vid || reduceMotion() || playing) return;
+    clearTimeout(releaseT);
+    attach();
     playing = true; fig.classList.add('playing');
     try { vid.playbackRate = 1; } catch { /* older browsers */ }
     const p = vid.play(); if (p && p.catch) p.catch(() => { fig.classList.remove('playing'); playing = false; });
   };
   const stopVideo = () => {
     if (!vid) return;
-    if (!playing && !fig.classList.contains('playing')) return;
+    clearTimeout(releaseT);
+    const wasOn = playing || fig.classList.contains('playing');
     playing = false; fig.classList.remove('playing');
-    try { vid.pause(); vid.currentTime = 0; } catch { /* */ }
+    if (wasOn) { try { vid.pause(); vid.currentTime = 0; } catch { /* */ } }
+    releaseT = setTimeout(detach, 2000);
   };
   const play = () => {
     playVideo();
@@ -703,7 +737,8 @@ function setupTouchCenterPreview(list) {
   if (!list || reduceMotion() || !coarsePointer() || typeof IntersectionObserver !== 'function') return;
   const cards = [...list.querySelectorAll('.card')].filter((c) => previewCtl.has(c));
   if (!cards.length) return;
-  const pickCenter = () => {
+  let centerT = 0;
+  const pickCenterNow = () => {
     const mid = window.innerHeight / 2;
     const bandTop = window.innerHeight * 0.18;
     const bandBot = window.innerHeight * 0.82;
@@ -722,6 +757,11 @@ function setupTouchCenterPreview(list) {
     if (!best) return;
     const ctl = previewCtl.get(best);
     if (ctl) ctl.activate();
+  };
+  const pickCenter = () => {
+    if (!interactionSeen || document.hidden) return;
+    clearTimeout(centerT);
+    centerT = setTimeout(pickCenterNow, 160);
   };
   previewIO = new IntersectionObserver(() => { pickCenter(); }, {
     threshold: [0.4, 0.55, 0.7, 0.85],
@@ -856,7 +896,7 @@ i18n.onChange(() => {
 window.__hub = { get ent() { return ent; }, get games() { return games; }, hubVersion: HUB_VERSION, catalogUpdated: null, openStore, onPlay, lastLaunch: null, setTab, get tab() { return activeTab; }, get favs() { return readFavs(); } };
 (async () => {
   try {
-    const data = await (await fetch('./games.json', { cache: 'no-store' })).json();
+    const data = await (await fetch('./games.json', { cache: 'no-cache' })).json();
     window.__hub.catalogUpdated = data.updated || null;
     games = data.games.filter((g) => g.status === 'done' || g.status === 'wip');
     const backend = createWebStubBackend({ confirm: stubConfirm });   // app build: createRevenueCatBackend (js/billing/play-revenuecat.js)
