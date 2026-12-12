@@ -1,6 +1,8 @@
 > **2026-10-25 product split:** hub = casual mini-games only; **機甲雷台** (`neon-stick-duel`) = standalone Play fighter. See [`PRODUCT-SPLIT.md`](PRODUCT-SPLIT.md).
 
-# CYBER ARCADE — Handoff
+# 電玩次元 Game Dimension（前稱 CYBER ARCADE） — Handoff
+
+> **Brand rename 2026-11-22:** UI 品牌改為「電玩次元 / GAME DIMENSION」。Repository 名、GitHub Pages 路徑 `/cyber-arcade/`、`vendor/cyber-kit` 套件名同各遊戲 repo 全部維持原狀，唔好跟住改（會斷 deep link、PWA scope 同遊戲返回 hub 嘅路徑）。
 
 ## Hub polish (2026-10-15)
 Commercial select-screen pass:

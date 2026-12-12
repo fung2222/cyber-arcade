@@ -1,7 +1,7 @@
 {
-  "name": "CYBER ARCADE 賽博街機",
-  "short_name": "CYBER ARCADE",
-  "description": "港式賽博街機大廳：12 款獨立遊戲，一個入口。",
+  "name": "電玩次元 Game Dimension",
+  "short_name": "電玩次元",
+  "description": "港式賽博遊戲大廳：12 款獨立遊戲，一個入口。",
   "lang": "zh-Hant-HK",
   "start_url": "./",
   "scope": "./",

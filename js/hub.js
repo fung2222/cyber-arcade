@@ -2,7 +2,7 @@
 import { i18n, t } from '../vendor/cyber-kit/core/i18n.js';
 import { showGameLoading } from '../vendor/cyber-kit/ui/game-loading.js?v=0.3.22';
 import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
-import './strings.js?v=0.5.8';
+import './strings.js?v=0.5.9';
 import { createEntitlements, RANK } from './entitlements.js';
 import { createWebStubBackend } from './billing/web-stub.js';
 

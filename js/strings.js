@@ -1,8 +1,8 @@
 // CYBER ARCADE hub strings {key: [zh-HK, en]} — cyber-kit v0.3.1 i18n (hub + audio vendored) (vendor/cyber-kit/core/i18n.js).
 import { i18n } from '../vendor/cyber-kit/core/i18n.js';
 i18n.add({
-  'doc.title': ['CYBER ARCADE', 'CYBER ARCADE'],
-  kicker: ['NEON KOWLOON · GAME HUB', 'NEON KOWLOON · GAME HUB'], sub: ['<span class="nw">賽博街機 ·</span> <span class="nw">一個 App 玩晒全部遊戲</span>', '<span class="nw">Every CYBER game</span> <span class="nw">in one app</span>'],
+  'doc.title': ['電玩次元 Game Dimension', 'Game Dimension'],
+  kicker: ['NEON KOWLOON · GAME HUB', 'NEON KOWLOON · GAME HUB'], sub: ['<span class="nw">GAME DIMENSION</span> <span class="nw">· 一個 App 玩晒全部遊戲</span>', '<span class="nw">GAME DIMENSION</span> <span class="nw">· every game in one app</span>'],
   yourTier: ['你嘅級別', 'YOUR TIER'], unlock: ['解鎖', 'UNLOCK'], store: ['解鎖更多遊戲', 'UNLOCK MORE GAMES'],
   'tier.free': ['免費', 'FREE'], 'tier.silver': ['銀級', 'SILVER'], 'tier.gold': ['金級', 'GOLD'],
   'badge.free': ['免費 FREE', 'FREE'], 'badge.silver': ['銀 SILVER', 'SILVER'], 'badge.gold': ['金 GOLD', 'GOLD'],
@@ -85,7 +85,7 @@ i18n.add({
   'settings.billing': ['購買', 'Purchases'],
   'settings.restoreHint': ['恢復 Google Play 購買（網頁版為模擬）。', 'Restore Google Play purchases (simulated on web).'],
   'about.title': ['關於', 'ABOUT'],
-  'about.body': ['CYBER ARCADE 係一座會持續升級嘅賽博街機館：每隻短篇遊戲都有自己嘅版本號，會一路改、一路好。免費／銀級／金級係一次性解鎖（唔係訂閱）。唔同遊戲可以交俾唔同嘅建造者／AI 打理，但共用同一套霓虹美術聖經。Google Play 路線會係一個館殼 App，入面繼續更新目錄同各遊戲。', 'CYBER ARCADE is a living hub of short cyberpunk games. Each title carries its own version and keeps improving. Free / Silver / Gold are one-time unlocks — not a subscription. Different games can be tended by different builders or AIs under one neon art bible. The Google Play path is a hub shell app that keeps shipping catalog and per-game updates.'],
+  'about.body': ['電玩次元係一座會持續升級嘅賽博遊戲館：每隻短篇遊戲都有自己嘅版本號，會一路改、一路好。免費／銀級／金級係一次性解鎖（唔係訂閱）。唔同遊戲可以交俾唔同嘅建造者／AI 打理，但共用同一套霓虹美術聖經。Google Play 路線會係一個館殼 App，入面繼續更新目錄同各遊戲。', 'GAME DIMENSION is a living hub of short cyberpunk games. Each title carries its own version and keeps improving. Free / Silver / Gold are one-time unlocks — not a subscription. Different games can be tended by different builders or AIs under one neon art bible. The Google Play path is a hub shell app that keeps shipping catalog and per-game updates.'],
   'about.meta': ['館殼 {hub} · 目錄更新 {updated}', 'Hub shell {hub} · catalog updated {updated}'],
   'about.restoreCue': ['已購買可用上面嘅「恢復購買」取回（網頁版為模擬）。', 'Use Restore purchases above if you already unlocked (simulated on web).'],
   'about.privacy': ['私隱政策', 'PRIVACY POLICY'],

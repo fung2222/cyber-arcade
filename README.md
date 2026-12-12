@@ -1,4 +1,6 @@
-# CYBER ARCADE 賽博街機
+# 電玩次元 Game Dimension（前稱 CYBER ARCADE 賽博街機）
+
+> **2026-11-22 改名：** 品牌由 CYBER ARCADE 改為 **電玩次元 Game Dimension**；repo 名、網址 `/cyber-arcade/`、各遊戲 repo 一律不變（避免斷 link／斷 PWA）。
 
 > 一系列賽博朋克 3D 小遊戲 · 適合搭車時玩幾分鐘 · 手機優先，電腦都玩得 · Three.js
 
