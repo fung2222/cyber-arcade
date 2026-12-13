@@ -1,10 +1,10 @@
-// CYBER ARCADE hub — game list with tier badges, trials, store/unlock sheet, restore, hidden DEV panel.
+// CYBER ARCADE hub — free game list; monetisation = optional rewarded ads inside games.
 import { i18n, t } from '../vendor/cyber-kit/core/i18n.js';
 import { showGameLoading } from '../vendor/cyber-kit/ui/game-loading.js?v=0.3.22';
 import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
 import './strings.js?v=0.5.9';
-import { createEntitlements, RANK } from './entitlements.js';
-import { createWebStubBackend } from './billing/web-stub.js';
+import { createEntitlements } from './entitlements.js';
+import { createCoins, TASKS, AD_COINS, priceOf } from './coins.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,8 +13,8 @@ const softBreak = (s) => esc(s).replace(/([：:·／/、，,（）()])/g, '$1<wb
 const params = new URLSearchParams(location.search);
 const NO_NAV = params.get('nonav') === '1';          // tests: record launches instead of leaving the page
 const L = () => (i18n.isZh() ? 'zh' : 'en');
-const tierName = (tier) => t('tier.' + tier);
-let games = [], ent = null, storeReason = null;
+let games = [], ent = null;
+const coins = createCoins();
 // bottom tabs: profile | cats | browse | favs | settings
 const HUB_VERSION = '0.5.3'; // hub shell (About); per-game product versions live in games.json
 const FAV_KEY = 'cyber.arcade.favorites';
@@ -273,112 +273,10 @@ function openSheet(html, { small = false, layer = 'modal' } = {}) {
 }
 function closeSheet(layer = 'modal') {
   const m = $(layer); if (m) m.classList.add('hidden');
-  if (layer === 'modal') storeReason = null;
   if (![...document.querySelectorAll('.modal')].some((x) => !x.classList.contains('hidden'))) document.body.classList.remove('modal-open');
 }
 let toastT = 0;
 function toast(msg, ms = 2400) { const el = $('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), ms); }
-const storeOpen = () => !$('modal').classList.contains('hidden') && $('modal').dataset.kind === 'store';
-
-// stub payment sheet — clearly labelled simulation (second modal layer above the store)
-function stubConfirm(pid) {
-  return new Promise((resolve) => {
-    const s = openSheet(`<h2>${esc(t('stubTitle'))}</h2><span class="stub-tag">${esc(t('stubTag'))}</span>
-      <p style="text-align:center;margin-top:16px"><b>${esc(t('prod.' + pid))}</b> · <b class="price">${esc(ent.price(pid))}</b></p>
-      <p class="fine" style="text-align:center">${esc(t('stubBody'))}</p>
-      <div class="row"><button class="ghost" id="stub-no">${esc(t('cancel'))}</button><button id="stub-yes">${esc(t('stubConfirm'))}</button></div>`, { small: true, layer: 'modal2' });
-    s.querySelector('#stub-yes').onclick = () => { closeSheet('modal2'); resolve(true); };
-    s.querySelector('#stub-no').onclick = () => { closeSheet('modal2'); resolve(false); };
-  });
-}
-
-// ---------------------------------------------------------------- store / unlock sheet
-function gamesOf(tier) { return games.filter((g) => g.tier === tier).map((g) => g.name[L()]).join(' · ') || '—'; }
-function tierCol(tier) {
-  const cur = ent.getTier(), owned = RANK[cur] >= RANK[tier], isCur = cur === tier;
-  const feats = {
-    free: ['feat.freeGames', 'feat.trial', 'feat.adsNatural', 'feat.rewarded'],
-    silver: ['feat.silverGames', 'feat.noForced', 'feat.rewarded', '*feat.silverFuture'],
-    gold: ['feat.goldAll', 'feat.goldGames', 'feat.noForced', '*feat.goldFuture'],
-  }[tier];
-  const li = feats.map((k) => k[0] === '*' ? `<li class="future">${esc(t(k.slice(1)))}</li>` : `<li>${esc(t(k))}</li>`).join('');
-  let price = '', btn = '', note = '';
-  if (tier === 'silver') price = ent.price('tier_silver');
-  if (tier === 'gold') price = ent.price('tier_gold');
-  if (tier === 'free') btn = `<button disabled>${esc(isCur ? t('current') : t('included'))}</button>`;
-  else if (owned) btn = `<button disabled>${esc(isCur ? t('owned') : t('included'))}</button>`;
-  else if (tier === 'gold' && cur === 'silver') {
-    const up = ent.price('tier_gold_upgrade');
-    note = `<p class="upnote">${esc(t('upgradeNote', { price: up }))}</p>`;
-    btn = `<button data-buy="tier_gold_upgrade">${esc(t('upgrade', { price: up }))}</button>`;
-    price = `<s style="opacity:.5;font-size:14px">${esc(price)}</s> ${esc(up)}`;
-  } else btn = `<button data-buy="tier_${tier}">${esc(t('buy', { price }))}</button>`;
-  const priceHtml = tier === 'free' ? 'HK$0' : (price.startsWith('<s') ? price : esc(price));
-  return `<section class="tier ${tier}${isCur ? ' cur' : ''}" data-tier="${tier}">
-    <div class="tier-h"><b>${esc(tierName(tier))}</b><span class="price">${priceHtml}</span></div>
-    <div class="games">${esc(t('includes'))}: ${esc(tier === 'gold' ? gamesOf('silver') + ' · ' + gamesOf('gold') : gamesOf(tier))}</div>
-    <ul>${li}</ul>${note}${btn}</section>`;
-}
-function tierCardsHtml() {
-  return `${ent.backend.isStub ? `<span class="stub-tag">${esc(t('stubTag'))}</span>` : ''}
-    ${storeReason ? `<div class="reason">${esc(storeReason)}</div>` : ''}
-    <div class="tiers">${['free', 'silver', 'gold'].map(tierCol).join('')}</div>
-    <div class="restore"><button id="btn-restore">${esc(t('restore'))}</button></div>
-    <p class="fine">${esc(t('fine'))}</p>`;
-}
-function bindTierCards(root) {
-  root.querySelectorAll('[data-buy]').forEach((b) => { b.onclick = () => buy(b.dataset.buy); });
-  const r = root.querySelector('#btn-restore');
-  if (r) r.onclick = restore;
-}
-function renderStore() {
-  const s = openSheet(`<h2>${esc(t('storeTitle'))}</h2><div class="s-sub">${esc(t('storeSub'))}</div>
-    ${tierCardsHtml()}
-    <div class="row"><button class="ghost" id="store-close">${esc(t('close'))}</button></div>`);
-  $('modal').dataset.kind = 'store';
-  bindTierCards(s);
-  s.querySelector('#store-close').onclick = () => closeSheet();
-}
-function openStore(reason = null) { storeReason = reason; renderStore(); }
-async function buy(pid) {
-  const r = await ent.purchase(pid);
-  if (r.ok) toast(t('bought', { tier: tierName(r.tier) }));
-  else if (r.cancelled) toast(t('buyCancelled'));
-  else toast(t('buyFail', { err: r.error || '?' }));
-  if (r.ok) storeReason = null;
-  if (storeOpen()) renderStore();
-}
-async function restore() {
-  const r = await ent.restore();
-  toast(!r.ok ? t('restoreFail') : r.tier === 'free' ? t('restoreNone') : t('restored', { tier: tierName(r.tier) }));
-  if (storeOpen()) renderStore();
-}
-
-// ---------------------------------------------------------------- trial flow + launch
-function launch(g, opts = {}) {
-  const url = g.url + (g.url.includes('?') ? '&' : '?') + ent.launchParams(g.id, opts);
-  window.__hub.lastLaunch = { id: g.id, url, ...opts };
-  if (NO_NAV) { toast(t('launching', { name: g.name[L()] })); return; }
-  // Noticeably longer hub→game portal (Play / trial start only). Demo/howto skip this path.
-  showGameLoading({ hold: 900, onLeave: () => { location.href = url; } });
-}
-function openTrial(g) {
-  const max = ent.trialRuns(g.id), n = ent.trialRemaining(g.id), tn = tierName(g.tier);
-  const rule = g.trial && g.trial.rule ? g.trial.rule[L()] : '';
-  const s = openSheet(`<h2>${esc(t('trialTitle', { tier: tn }))}</h2>
-    <p style="text-align:center">${esc(t('trialBody', { name: g.name[L()], tier: tn, max, n }))}</p>
-    ${rule ? `<p class="fine" style="text-align:center">${esc(t('trialRule', { rule }))}</p>` : ''}
-    <div class="row"><button class="ghost" id="tr-unlock">${esc(t('unlock'))}</button><button id="tr-start">${esc(t('startTrial'))}</button></div>`, { small: true });
-  $('modal').dataset.kind = 'trial';
-  s.querySelector('#tr-start').onclick = (ev) => {
-    const btn = ev.currentTarget;
-    withConfirmThen(() => {
-      const left = ent.consumeTrial(g.id); closeSheet(); render();
-      if (left >= 0) launch(g, { trial: true, trialLeft: left });
-    }, btn);
-  };
-  s.querySelector('#tr-unlock').onclick = () => { unlockAudio(); try { hubAudio.click(); } catch {} openStore(); };
-}
 
 function openHowto(g) {
   const body = (g.howto && g.howto[L()]) || '';
@@ -388,7 +286,7 @@ function openHowto(g) {
   const s = openSheet(`<h2>${esc(t('howtoTitle', { name: g.name[L()] }))}</h2>
     <ul class="howto-list">${items}</ul>
     <div class="row"><button class="ghost" id="howto-close">${esc(t('close'))}</button>
-    <button id="howto-play">${esc(ent && ent.hasAccess(g.id) ? t('play') : t('tryIt'))}</button></div>`);
+    <button id="howto-play">${esc(t('play'))}</button></div>`);
   $('modal').dataset.kind = 'howto';
   s.querySelector('#howto-close').onclick = () => closeSheet();
   s.querySelector('#howto-play').onclick = (ev) => {
@@ -400,9 +298,41 @@ function openHowto(g) {
 
 function onPlay(id) {
   const g = games.find((x) => x.id === id); if (!g) return;
-  if (ent.hasAccess(id)) return launch(g);
-  if (ent.trialRemaining(id) > 0) return openTrial(g);
-  openStore(t('exhausted', { name: g.name[L()], max: ent.trialRuns(id), tier: tierName(g.tier) }));
+  const paid = coins.spend(id);
+  if (!paid.ok) { toast(t('coins.short', { n: priceOf(id) })); paintCoins(); return; }
+  paintCoins();
+  launch(g);
+}
+
+// ---------------------------------------------------------------- coins + daily tasks
+function paintCoins() {
+  const n = $('coin-n'); if (n) n.textContent = String(coins.balance());
+  const row = $('daily-tasks'); if (!row) return;
+  const st = coins.state;
+  const items = [
+    { key: 'play3', done: st.plays >= 3, prog: `${Math.min(st.plays, 3)}/3` },
+    { key: 'daily', done: !!st.dailyDone, prog: st.dailyDone ? '1/1' : '0/1' },
+    { key: 'ad1', done: !!st.adWatched, prog: st.adWatched ? '1/1' : '0/1' },
+  ];
+  row.innerHTML = `<div class="tasks-h">${esc(t('tasks.title'))}</div>` + items.map(({ key, done, prog }) => {
+    const T = TASKS[key];
+    const claimed = st.claimed[key] === st.day;
+    const right = claimed ? `<span class="tk-done">${esc(t('tasks.claimed'))}</span>`
+      : done ? `<button type="button" class="tk-claim" data-claim="${key}">${esc(t('tasks.claim', { n: T.reward }))}</button>`
+      : `<span class="tk-prog">${esc(prog)}</span>`;
+    return `<div class="task${done ? ' is-done' : ''}"><span class="tk-name">${esc(t('tasks.' + key))}</span>${right}</div>`;
+  }).join('')
+  + `<div class="task ad-task"><span class="tk-name">${esc(t('coins.label'))}</span>`
+  + `<button type="button" class="tk-ad" id="btn-ad-coins">${esc(t('tasks.watchAd', { n: AD_COINS }))}</button></div>`;
+  row.querySelectorAll('[data-claim]').forEach((b) => {
+    b.onclick = () => { const r = coins.claim(b.dataset.claim); if (r.ok) { toast(t('coins.got', { n: r.gained })); paintCoins(); } };
+  });
+  const ad = $('btn-ad-coins');
+  if (ad) ad.onclick = () => {
+    const r = coins.adReward();
+    if (!r.ok) { toast(t('coins.short', { n: 0 })); return; }
+    toast(t('coins.got', { n: r.gained })); paintCoins();
+  };
 }
 
 // ---------------------------------------------------------------- list
@@ -422,23 +352,8 @@ function renderCatBar() {
   });
 }
 
-function syncTierChrome(tier) {
-  const name = tierName(tier);
-  const chip = $('tier-chip');
-  const tn = $('tier-name');
-  if (tn) tn.textContent = name;
-  if (chip) chip.dataset.tier = tier;
-  // bottom-left 級別 tab uses the same geometric icon language as cats/favs/settings
-  const unlock = $('btn-unlock');
-  if (unlock) unlock.classList.toggle('hidden', tier === 'gold');
-}
-
 function renderProfile() {
-  const cards = $('tier-cards');
-  if (cards && ent) {
-    cards.innerHTML = tierCardsHtml();
-    bindTierCards(cards);
-  }
+  try { i18n.apply($('view-profile') || document); } catch { /* */ }
 }
 
 function renderSettings() {
@@ -483,8 +398,6 @@ function setTab(tab) {
 function render() {
   document.title = t('doc.title');
   syncSearchChrome();
-  const tier = ent ? ent.getTier() : 'free';
-  syncTierChrome(tier);
   if (activeTab === 'settings') { renderSettings(); return; }
   if (activeTab === 'profile') { renderProfile(); return; }
   if (!games.length || !ent) return;
@@ -510,10 +423,8 @@ function render() {
   const indexOf = new Map(games.map((g, i) => [g.id, i]));
   visible.forEach((g) => {
     const i = indexOf.get(g.id) ?? 0;
-    const access = ent.hasAccess(g.id), paid = g.tier !== 'free';
-    const left = ent.trialRemaining(g.id), max = ent.trialRuns(g.id);
-    const state = !paid ? '' : access ? `<span class="state open">✓ ${esc(t('unlocked'))}</span>` : `<span class="state lock">🔒 ${esc(t('locked'))}</span>`;
-    const trial = paid && !access ? `<div class="trial${left ? '' : ' none'}">${esc(left ? t('trialLeft', { n: left, max }) : t('trialNone'))}</div>` : '';
+    const access = true;   // every game is free (no tiers, no trials)
+    const state = '';
     const wipPill = g.status === 'wip' ? `<span class="state wip">${esc(t('status.wip'))}</span>` : '';
     const featPill = g.featured ? `<span class="state featured">${esc(t('featured'))}</span>` : '';
     const alt = g.thumbAlt?.[L()] || t('thumbAlt', { name: g.name[L()] });
@@ -542,10 +453,9 @@ function render() {
       : '';
     // Always keep the 16:9 thumb slot; missing thumb falls back to gradient (never omit the figure).
     const thumb = `<figure class="thumb${g.preview ? ' has-preview' : ''}${g.thumb ? '' : ' no-img'}">${g.thumb ? `<img src="${esc(g.thumb)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="640" height="360">` : ''}${preview}
-      <div class="ov ov-tl"><span class="badge ${esc(g.tier)}">${esc(t('badge.' + g.tier))}</span>${state}${featPill}${wipPill}</div>
-      ${trial ? `<div class="ov ov-bl">${trial}</div>` : ''}${verOv}${favBtn}</figure>`;
-    const btn = access ? `<button class="play-main" data-play="${esc(g.id)}">${esc(t('play'))}</button>`
-      : `<button class="try" data-play="${esc(g.id)}">${esc(left ? t('tryIt') : t('trialNone'))}</button><button class="unl" data-unlock="${esc(g.id)}">🔒 ${esc(t('unlock'))}</button>`;
+      <div class="ov ov-tl">${state}${featPill}${wipPill}</div>
+      ${verOv}${favBtn}</figure>`;
+    const btn = `<button class="play-main" data-play="${esc(g.id)}">${esc(t('play'))} · ${priceOf(g.id)}</button>`;
     const howtoBtn = g.howto
       ? `<button type="button" class="howto" data-howto="${esc(g.id)}">${esc(t('howto'))}</button>`
       : '';
@@ -554,7 +464,7 @@ function render() {
       : '';
     // One action row: Start/Play leftmost, then smaller 教學／示範 to its right (wraps on narrow phones).
     const el = document.createElement('article');
-    el.className = `card t-${g.tier}${access ? '' : ' locked'}${g.status === 'wip' ? ' wip' : ''}${g.featured ? ' featured' : ''}${g.productSplit ? ' standalone' : ''}${favOn ? ' is-fav' : ''}`; el.dataset.game = g.id;
+    el.className = `card${g.status === 'wip' ? ' wip' : ''}${g.featured ? ' featured' : ''}${g.productSplit ? ' standalone' : ''}${favOn ? ' is-fav' : ''}`; el.dataset.game = g.id;
     el.tabIndex = 0; el.setAttribute('role', 'group'); el.setAttribute('aria-label', g.name[L()]);
     const no = String(i + 1).padStart(2, '0');
     el.dataset.no = no;
@@ -568,14 +478,6 @@ function render() {
   });
   setupTouchCenterPreview(list);
   list.querySelectorAll('[data-play]').forEach((b) => { b.onclick = () => withConfirmThen(() => onPlay(b.dataset.play), b); });
-  list.querySelectorAll('[data-unlock]').forEach((b) => {
-    b.onclick = () => {
-      unlockAudio();
-      try { hubAudio.click(); } catch {}
-      pressFx(b);
-      openStore();
-    };
-  });
   list.querySelectorAll('[data-fav]').forEach((b) => {
     b.onclick = (ev) => {
       ev.stopPropagation();
@@ -771,23 +673,13 @@ function setupTouchCenterPreview(list) {
 
 // ---------------------------------------------------------------- hidden DEV panel (stub only)
 let chipTaps = 0, chipT = 0;
-function devMeta() { const m = $('dev-meta'); if (m && ent) m.textContent = `${t('devBackend', { id: ent.backend.id })} · tier=${ent.getTier()} · owned=[${ent.ownedProducts().join(',')}]`; }
-function showDev() { if (!ent.backend.isStub) return; $('dev').classList.remove('hidden'); devMeta(); }
+function devMeta() { const m = $('dev-meta'); if (m) m.textContent = 'ads=rewarded-only · all games free'; }
+function showDev() { $('dev').classList.remove('hidden'); devMeta(); }
 $('tier-chip')?.addEventListener('click', () => {
   clearTimeout(chipT); chipT = setTimeout(() => { chipTaps = 0; }, 1500);
   if (++chipTaps >= 7) { chipTaps = 0; showDev(); }
 });
 $('dev-close').onclick = () => $('dev').classList.add('hidden');
-$('dev').addEventListener('click', async (e) => {
-  const a = e.target.dataset && e.target.dataset.dev; if (!a) return;
-  const stub = ent.backend;
-  if (a === 'reset') { stub.devReset(); ent.devWipeCache(); ent.devResetTrials(); }
-  if (a === 'trials') ent.devResetTrials();
-  if (a === 'wipe') ent.devWipeCache();
-  if (a === 'silver' || a === 'gold') { stub.devReset(); localStorage.setItem('cyber.arcade.devstub.owned', JSON.stringify([a === 'silver' ? 'tier_silver' : 'tier_gold'])); await ent.restore(); }
-  render(); if (storeOpen()) renderStore();
-});
-{ const b = $('btn-unlock'); if (b) b.onclick = () => openStore(); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if ($('modal2') && !$('modal2').classList.contains('hidden')) return; closeSheet(); } });
 
 // sticky bottom tabs
@@ -865,7 +757,6 @@ $('btn-save-profile')?.addEventListener('click', () => {
   if ($('profile-name')) $('profile-name').value = v;
   toast(t('settings.nameSaved'));
 });
-$('btn-restore-settings')?.addEventListener('click', () => { openStore(); });
 $('btn-lang-settings')?.addEventListener('click', () => {
   try { i18n.toggle(); } catch { /* */ }
 });
@@ -874,15 +765,10 @@ try { if (readMuted()) hubAudio.muted = true; } catch { /* */ }
 syncMuteBtn();
 
 
-// a game's trial "unlock" button leaves {game, t} here and goes history.back() → open the unlock sheet (same origin, no hub path in game URLs)
-const RETURN_KEY = 'cyber.arcade.openStore';
-function checkReturnNote() {
-  let note = null; try { note = JSON.parse(localStorage.getItem(RETURN_KEY) || 'null'); localStorage.removeItem(RETURN_KEY); } catch { /* */ }
-  if (!note || !ent || Date.now() - (note.t || 0) > 10 * 60 * 1000) return;
-  const g = games.find((x) => x.id === note.game);
-  openStore(g ? t('trialOver', { name: g.name[L()], tier: tierName(g.tier) }) : undefined);
-}
-window.addEventListener('pageshow', (e) => { if (e.persisted) checkReturnNote(); });
+window.addEventListener('pageshow', () => {
+  const back = coins.refundPending();
+  if (back) paintCoins();
+});
 
 // ---------------------------------------------------------------- boot
 // language toggle lives in Settings only (no homepage top-right 中/英)
@@ -890,22 +776,26 @@ i18n.onChange(() => {
   if (activeTab === 'settings') renderSettings();
   else if (activeTab === 'profile') renderProfile();
   else render();
-  if (storeOpen()) renderStore();
   syncMuteBtn();
 });
-window.__hub = { get ent() { return ent; }, get games() { return games; }, hubVersion: HUB_VERSION, catalogUpdated: null, openStore, onPlay, lastLaunch: null, setTab, get tab() { return activeTab; }, get favs() { return readFavs(); } };
+window.__hub = { get ent() { return ent; }, get games() { return games; }, hubVersion: HUB_VERSION, catalogUpdated: null, onPlay, lastLaunch: null, setTab, get tab() { return activeTab; }, get favs() { return readFavs(); } };
 (async () => {
   try {
     const data = await (await fetch('./games.json', { cache: 'no-cache' })).json();
     window.__hub.catalogUpdated = data.updated || null;
     games = data.games.filter((g) => g.status === 'done' || g.status === 'wip');
-    const backend = createWebStubBackend({ confirm: stubConfirm });   // app build: createRevenueCatBackend (js/billing/play-revenuecat.js)
-    ent = createEntitlements({ games, backend });
+    ent = createEntitlements({ games });
     ent.onChange(() => render());
     await ent.init();
     render();
+    try {
+      const dk = 'cyber.data-fuse.daily.v1';
+      const rec = JSON.parse(localStorage.getItem(dk) || 'null');
+      if (rec && rec.done) coins.markDaily(true);
+    } catch { /* ignore */ }
+    paintCoins();
+    coins.onChange(paintCoins);
     if (params.get('dev') === '1') showDev();
-    if (params.get('store') === '1') openStore(); else checkReturnNote();
   } catch (e) {
     console.warn(e); $('list').innerHTML = `<div class="err">${esc(t('fail'))} · ${esc(e.message)}</div>`;
   }

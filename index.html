@@ -13,10 +13,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/hub.css?v=0.5.10">
+<link rel="stylesheet" href="css/hub.css?v=0.5.11">
 </head>
 <body>
 <header id="hub-header">
+  <div class="coin-chip" id="coin-chip" aria-live="polite" title="金幣 / Coins"><span class="coin-dot" aria-hidden="true"></span><b id="coin-n">20</b></div>
   <h1><span class="h1-zh">電玩次元</span><span class="h1-en">GAME DIMENSION</span></h1>
 </header>
 
@@ -30,6 +31,7 @@
       <button type="button" class="hub-search-clear hidden" id="game-search-clear" aria-label="Clear">×</button>
     </div>
   </div>
+  <section id="daily-tasks" class="daily-tasks" aria-label="每日任務"></section>
   <div class="cat-bar hidden" id="cat-bar" role="toolbar" aria-label="Categories"></div>
   <main id="list"><div class="err" data-i18n="loading"></div></main>
   <p class="empty-state hidden" id="empty-state"></p>
@@ -37,9 +39,8 @@
 
 <section id="view-profile" class="hub-view hidden" data-view="profile" aria-label="Tier">
   <div class="settings-sheet profile-sheet">
-    <h2 data-i18n="storeTitle"></h2>
-    <div class="s-sub" data-i18n="storeSub"></div>
-    <div id="tier-cards"></div>
+    <h2 data-i18n="support.title"></h2>
+    <p class="s-sub" data-i18n="support.body"></p>
   </div>
 </section>
 
@@ -62,8 +63,6 @@
     </div>
     <div class="set-block">
       <div class="set-label" data-i18n="settings.billing"></div>
-      <button type="button" id="btn-restore-settings" class="set-btn" data-i18n="restore"></button>
-      <p class="set-hint" data-i18n="settings.restoreHint"></p>
       <a class="set-btn privacy-link" href="./privacy.html" data-i18n="about.privacy"></a>
     </div>
     <div class="set-block" id="settings-about">
@@ -115,6 +114,6 @@
   <button data-dev="wipe" data-i18n="devWipe"></button>
   <button data-dev="reset" data-i18n="devReset"></button>
 </div>
-<script type="module" src="js/hub.js?v=0.5.11"></script>
+<script type="module" src="js/hub.js?v=0.6.0"></script>
 </body>
 </html>

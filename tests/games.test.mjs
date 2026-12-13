@@ -19,7 +19,8 @@ test('games.json: ids are unique and card fields are bilingual', () => {
     }
     assert.match(g.repo, /^https:\/\//, `${g.id}.repo`);
     assert.match(g.url, /^https:\/\//, `${g.id}.url`);
-    assert.ok(['free', 'silver', 'gold'].includes(g.tier), `${g.id}.tier`);
+    assert.equal(g.tier, undefined, `${g.id} must not carry a tier (all games are free)`);
+    assert.equal(g.trial, undefined, `${g.id} must not carry a trial cap`);
     assert.ok(['done', 'wip'].includes(g.status), `${g.id}.status`);
     assert.ok(typeof g.version === 'string' && g.version.length > 0, `${g.id}.version`);
   }

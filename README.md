@@ -4,6 +4,8 @@
 
 > 一系列賽博朋克 3D 小遊戲 · 適合搭車時玩幾分鐘 · 手機優先，電腦都玩得 · Three.js
 
+> **金幣經濟 2026-12：** [`docs/ECONOMY-2026-12.md`](docs/ECONOMY-2026-12.md)（取消金銀銅；20 金幣開局、每局 1–5、只有自願獎勵廣告）。
+
 > **遊戲架構 2026-12：** [`docs/GAME-ARCHITECTURE-2026-12.md`](docs/GAME-ARCHITECTURE-2026-12.md)（加遊戲契約＋一鍵打包 `tools/build-bundle.mjs`，共用一份 cyber-kit）。
 
 > **長遠藍圖 2026-12：** [`docs/BLUEPRINT-2026-12.md`](docs/BLUEPRINT-2026-12.md)（先用 DATA FUSE 證明留存，才做 Android 大廳 App；廣告係 bonus）。
