@@ -793,16 +793,16 @@ footer {
 .play-main .coin-ico { width: 15px; height: 15px; flex: 0 0 auto; }
 
 /* ---- square coin box (top-left) + neon breathing halo on the logo ---- */
-.hdr-ico { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 10px; box-shadow: 0 0 12px rgba(0, 229, 255, .28); }
+.hdr-ico { width: 56px; height: 56px; flex: 0 0 auto; border-radius: 12px; box-shadow: 0 0 14px rgba(0, 229, 255, .3); object-fit: cover; }
 #hub-header h1 { flex: 1 1 auto; margin: 0; min-width: 0; }
-.coin-chip { position: static; flex: 0 0 auto; width: 58px; height: 58px;
+.coin-chip { position: static; flex: 0 0 auto; width: 46px; height: 46px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; z-index: 5;
-  border-radius: 14px; border: 1px solid rgba(255, 215, 90, .5); background: rgba(18, 12, 30, .72);
+  border-radius: 11px; border: 1px solid rgba(255, 215, 90, .5); background: rgba(18, 12, 30, .72);
   box-shadow: 0 0 14px rgba(255, 215, 90, .18), inset 0 0 10px rgba(255, 215, 90, .08); }
-.cc-label { font-size: 8px; letter-spacing: .18em; color: #ffd75a; opacity: .75; line-height: 1; }
-.cc-val { display: flex; align-items: center; gap: 3px; font-size: 15px; font-weight: 700; color: #ffd75a; line-height: 1;
+.cc-label { font-size: 7px; letter-spacing: .14em; color: #ffd75a; opacity: .75; line-height: 1; }
+.cc-val { display: flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 700; color: #ffd75a; line-height: 1;
   font-variant-numeric: tabular-nums; }
-.cc-ico { width: 12px; height: 12px; color: #ffd75a; flex: 0 0 auto; }
+.cc-ico { width: 10px; height: 10px; color: #ffd75a; flex: 0 0 auto; }
 
 h1 { position: relative; }
 h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92vw, 560px); height: 190%;
