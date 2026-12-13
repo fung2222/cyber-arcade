@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/hub.css?v=0.5.20">
+<link rel="stylesheet" href="css/hub.css?v=0.5.21">
 </head>
 <body>
 <header id="hub-header">
@@ -28,16 +28,17 @@
 
 <!-- tab panels: browse / categories / favorites share the game grid; profile + settings are own views -->
 <section id="view-home" class="hub-view" data-view="browse">
-  <section id="daily-tasks" class="daily-tasks" aria-label="每日任務"></section>
   <div class="cat-bar hidden" id="cat-bar" role="toolbar" aria-label="Categories"></div>
   <main id="list"><div class="err" data-i18n="loading"></div></main>
   <p class="empty-state hidden" id="empty-state"></p>
 </section>
 
-<section id="view-profile" class="hub-view hidden" data-view="profile" aria-label="Tier">
+<section id="view-profile" class="hub-view hidden" data-view="missions" aria-label="Missions">
   <div class="settings-sheet profile-sheet">
-    <h2 data-i18n="support.title"></h2>
-    <p class="s-sub" data-i18n="support.body"></p>
+    <h2 data-i18n="tasks.title"></h2>
+    <p class="s-sub" data-i18n="tasks.intro"></p>
+    <section id="daily-tasks" class="daily-tasks" aria-label="每日任務"></section>
+    <p class="set-hint" data-i18n="tasks.note"></p>
   </div>
 </section>
 
@@ -111,6 +112,6 @@
   <button data-dev="wipe" data-i18n="devWipe"></button>
   <button data-dev="reset" data-i18n="devReset"></button>
 </div>
-<script type="module" src="js/hub.js?v=0.6.4"></script>
+<script type="module" src="js/hub.js?v=0.6.5"></script>
 </body>
 </html>

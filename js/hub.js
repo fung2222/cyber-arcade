@@ -392,6 +392,7 @@ function renderCatBar() {
 }
 
 function renderProfile() {
+  paintCoins();
   try { i18n.apply($('view-profile') || document); } catch { /* */ }
 }
 
