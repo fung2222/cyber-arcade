@@ -89,13 +89,13 @@ node tools/build-bundle.mjs --out dist/www --dry              # 只計數，唔�
 
 | 項目 | 數值 |
 |---|---|
-| 9 隻遊戲原始 payload | 21.9M |
+| 9 隻遊戲原始 payload | 21.20M |
 | 其中 vendor 副本 | 8.79M |
 | 打包後遊戲 | 12.42M |
 | 共用 kit（唯一一份） | 0.91M |
 | 大廳 | 6.74M |
 | **打包總體積** | **20.07M** |
-| 省去重複引擎 | 7.88M |
+| 省去重複引擎 | 8.79M |
 
 單隻例子：cyber-snake 1.80M → 0.21M；data-fuse 1.02M → 0.12M；cyber-ninja 8.88M → 7.98M。
 
