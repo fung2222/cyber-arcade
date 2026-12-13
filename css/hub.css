@@ -363,9 +363,10 @@ html[data-lang="en"] .tabbar .tab {
   width: 60px; height: 60px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background:
-    radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 45%),
-    linear-gradient(145deg, #00e5ff 0%, #7a4dff 48%, #ff2bd6 100%);
-  border: 2px solid rgba(255,255,255,.42);
+    radial-gradient(circle at 50% 52%, rgba(0,229,255,.30), rgba(0,229,255,.05) 58%, transparent 72%),
+    repeating-linear-gradient(0deg, rgba(0,229,255,.10) 0 1px, transparent 1px 3px),
+    #070313;
+  border: 2px solid rgba(0,229,255,.55);
   box-shadow:
     0 0 0 4px rgba(5,1,15,.92),
     0 0 16px rgba(0,229,255,.65),
@@ -374,9 +375,13 @@ html[data-lang="en"] .tabbar .tab {
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .tabbar .tab-fab .tab-fab-ico {
-  font-size: 26px; line-height: 1; color: #05010f;
-  text-shadow: 0 0 8px rgba(255,255,255,.35);
-  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 0;
+}
+.tabbar .tab-fab .fab-pix {
+  width: 30px; height: 30px;
+  shape-rendering: crispEdges;
+  filter: drop-shadow(0 0 6px rgba(0,229,255,.75)) drop-shadow(0 0 12px rgba(255,43,214,.45));
 }
 .tabbar .tab-fab .tab-label {
   position: relative; z-index: 1;
