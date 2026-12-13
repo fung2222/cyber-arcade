@@ -13,7 +13,7 @@ const softBreak = (s) => esc(s).replace(/([：:·／/、，,（）()])/g, '$1<wb
 const params = new URLSearchParams(location.search);
 const NO_NAV = params.get('nonav') === '1';          // tests: record launches instead of leaving the page
 const L = () => (i18n.isZh() ? 'zh' : 'en');
-let games = [], ent = null;
+let games = [], ent = null, inserting = false;
 const coins = createCoins();
 // bottom tabs: profile | cats | browse | favs | settings
 const HUB_VERSION = '0.5.3'; // hub shell (About); per-game product versions live in games.json
@@ -296,13 +296,37 @@ function openHowto(g) {
   };
 }
 
+function launch(g) {
+  const url = g.url + (g.url.includes('?') ? '&' : '?') + ent.launchParams(g.id);
+  window.__hub.lastLaunch = { id: g.id, url };
+  showGameLoading({ hold: 420, onLeave: () => { location.href = url; } });
+}
 function onPlay(id) {
   const g = games.find((x) => x.id === id); if (!g) return;
+  if (inserting) return;
+  inserting = true;
   unlockAudio();
+  const before = coins.balance();
   const paid = coins.spend(id);
-  if (!paid.ok) { try { hubAudio.denied(); } catch {} toast(t('coins.short', { n: priceOf(id) })); paintCoins(); return; }
-  coinSfx(); paintCoins();
-  launch(g);
+  if (!paid.ok) {
+    inserting = false;
+    try { hubAudio.denied(); } catch {}
+    toast(t('coins.short', { n: priceOf(id) })); paintCoins(); return;
+  }
+  coinSfx();
+  const chip = $('coin-chip'); if (chip) chip.classList.add('is-inserting');
+  const n = $('coin-n');
+  const dur = 380, t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    if (n) n.textContent = String(Math.round(before + (paid.coins - before) * k));
+    if (k < 1) requestAnimationFrame(step);
+    else setTimeout(() => {
+      if (chip) chip.classList.remove('is-inserting');
+      paintCoins(); inserting = false; launch(g);
+    }, 140);
+  };
+  requestAnimationFrame(step);
 }
 
 // ---------------------------------------------------------------- coins + daily tasks
@@ -317,8 +341,11 @@ function coinSfx() {
   } catch { /* audio blocked until first gesture */ }
 }
 
+function paintWallet(value) {
+  const n = $('coin-n'); if (n) n.textContent = String(value ?? coins.balance());
+}
 function paintCoins() {
-  const n = $('coin-n'); if (n) n.textContent = String(coins.balance());
+  paintWallet();
   const row = $('daily-tasks'); if (!row) return;
   const st = coins.state;
   const items = [

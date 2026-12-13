@@ -815,3 +815,10 @@ h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92
   50%      { opacity: .95; transform: translate(-50%, -50%) scale(1.05); }
 }
 @media (prefers-reduced-motion: reduce) { h1::before { animation: none; opacity: .6; } }
+
+/* coin insert: chip pulse + falling coin dot */
+.coin-chip.is-inserting { animation: coinChipPulse .42s ease-out; border-color: rgba(255, 215, 90, .95); }
+.coin-chip.is-inserting::after { content: ''; position: absolute; left: 50%; top: -10px; width: 7px; height: 7px; margin-left: -3.5px;
+  border-radius: 50%; background: #ffd75a; box-shadow: 0 0 8px #ffd75a; animation: coinDrop .42s ease-in forwards; }
+@keyframes coinChipPulse { 0% { transform: translateY(-50%) scale(1); } 35% { transform: translateY(-50%) scale(1.12); } 100% { transform: translateY(-50%) scale(1); } }
+@keyframes coinDrop { 0% { transform: translateY(0) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(30px) scale(1); opacity: 0; } }

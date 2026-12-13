@@ -63,6 +63,11 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
   const api = {
     get state() {
       const s = read();
+      // A pending fare older than a minute means the game never reported back
+      // (closed tab, failed launch): give the coins back instead of eating them.
+      if (s.pending && now().getTime() - (s.pending.at || 0) > 60_000) {
+        s.coins += s.pending.cost; s.pending = null; write(s);
+      }
       if (s.day !== dayKey(now())) { write(s); }
       return s;
     },
@@ -76,7 +81,7 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
       if (s.coins < cost) return { ok: false, reason: 'short', cost, coins: s.coins };
       s.coins -= cost;
       s.plays += 1;
-      s.pending = { gameId: id, cost, at: Date.now() };
+      s.pending = { gameId: id, cost, at: now().getTime() };
       write(s); emit();
       return { ok: true, cost, coins: s.coins };
     },

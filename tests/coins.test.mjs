@@ -82,6 +82,16 @@ test('corrupt storage falls back to a fresh wallet', () => {
   assert.equal(c.balance(), START_COINS);
 });
 
+test('a stale pending fare is refunded automatically', () => {
+  const storage = fakeStorage();
+  let now = new Date(2026, 11, 12, 10, 0);
+  const c1 = createCoins({ storage, now: () => now });
+  c1.spend('cyber-ninja');                       // 20 → 15, pending marked now
+  now = new Date(2026, 11, 12, 10, 5);           // 5 minutes later, no result
+  assert.equal(c1.balance(), 20, 'stale fare refunded');
+  assert.equal(c1.state.pending, null);
+});
+
 test('pending run survives a reload (no lost coins)', () => {
   const storage = fakeStorage();
   const c1 = createCoins({ storage, now: at() });
