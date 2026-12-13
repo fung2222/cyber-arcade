@@ -298,13 +298,25 @@ function openHowto(g) {
 
 function onPlay(id) {
   const g = games.find((x) => x.id === id); if (!g) return;
+  unlockAudio();
   const paid = coins.spend(id);
-  if (!paid.ok) { toast(t('coins.short', { n: priceOf(id) })); paintCoins(); return; }
-  paintCoins();
+  if (!paid.ok) { try { hubAudio.denied(); } catch {} toast(t('coins.short', { n: priceOf(id) })); paintCoins(); return; }
+  coinSfx(); paintCoins();
   launch(g);
 }
 
 // ---------------------------------------------------------------- coins + daily tasks
+const COIN_SVG = '<svg class="coin-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 6.2v3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
+/** Arcade "coin drop" — metallic clink + low thunk (no emoji, no assets). */
+function coinSfx() {
+  try {
+    hubAudio.osc({ type: 'triangle', f: 190, f2: 90, dur: 0.12, vol: 0.10 });
+    hubAudio.osc({ type: 'square', f: 1180, f2: 1560, t: 0.02, dur: 0.07, vol: 0.07, lp: 6500 });
+    hubAudio.osc({ type: 'sine', f: 2350, t: 0.06, dur: 0.18, vol: 0.05 });
+    hubAudio.noiseHit({ t: 0.02, dur: 0.05, vol: 0.05, f: 6200 });
+  } catch { /* audio blocked until first gesture */ }
+}
+
 function paintCoins() {
   const n = $('coin-n'); if (n) n.textContent = String(coins.balance());
   const row = $('daily-tasks'); if (!row) return;
@@ -455,7 +467,7 @@ function render() {
     const thumb = `<figure class="thumb${g.preview ? ' has-preview' : ''}${g.thumb ? '' : ' no-img'}">${g.thumb ? `<img src="${esc(g.thumb)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="640" height="360">` : ''}${preview}
       <div class="ov ov-tl">${state}${featPill}${wipPill}</div>
       ${verOv}${favBtn}</figure>`;
-    const btn = `<button class="play-main" data-play="${esc(g.id)}">${esc(t('play'))} · ${priceOf(g.id)}</button>`;
+    const btn = `<button class="play-main" data-play="${esc(g.id)}">${COIN_SVG}<span>${esc(t('playCoin', { n: priceOf(g.id) }))}</span></button>`;
     const howtoBtn = g.howto
       ? `<button type="button" class="howto" data-howto="${esc(g.id)}">${esc(t('howto'))}</button>`
       : '';

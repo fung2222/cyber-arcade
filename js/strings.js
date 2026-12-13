@@ -5,6 +5,8 @@ i18n.add({
   kicker: ['NEON KOWLOON · GAME HUB', 'NEON KOWLOON · GAME HUB'], sub: ['<span class="nw">GAME DIMENSION</span> <span class="nw">· 一個 App 玩晒全部遊戲</span>', '<span class="nw">GAME DIMENSION</span> <span class="nw">· every game in one app</span>'],
   yourTier: ['你嘅級別', 'YOUR TIER'], unlock: ['解鎖', 'UNLOCK'], store: ['解鎖更多遊戲', 'UNLOCK MORE GAMES'],
   'coins.label': ['金幣', 'COINS'],
+  'coins.unit': ['金幣', 'coins'],
+  'playCoin': ['投幣開始（{n} 金幣）', 'INSERT {n} COIN'],
   'tasks.title': ['每日任務', 'DAILY TASKS'],
   'tasks.play3': ['玩 3 局遊戲', 'Play 3 games'],
   'tasks.daily': ['完成今日挑戰', 'Clear today\'s challenge'],

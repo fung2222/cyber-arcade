@@ -789,3 +789,8 @@ footer {
 .tk-claim:active, .tk-ad:active { transform: translateY(1px); }
 .tk-done { color: #6b7488; font-size: 11px; }
 .ad-task { border-top: 1px solid rgba(255, 255, 255, .07); padding-top: 7px; }
+
+/* coin icon + insert-coin button */
+.coin-unit { font-size: 10px; letter-spacing: .06em; opacity: .8; }
+.play-main { display: inline-flex; align-items: center; gap: 6px; }
+.play-main .coin-ico { width: 14px; height: 14px; flex: 0 0 auto; }
