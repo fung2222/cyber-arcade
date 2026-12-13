@@ -25,14 +25,14 @@ export const PRICES = {
 export const TASKS = {
   play3: { reward: 5, label: { zh: '玩 3 局遊戲', en: 'Play 3 games' } },
   daily: { reward: 8, label: { zh: '完成今日挑戰', en: "Clear today's challenge" } },
-  ad1: { reward: 4, label: { zh: '睇 1 次獎勵廣告', en: 'Watch 1 rewarded ad' } },
+  ad1: { reward: 4, label: { zh: '觀看 1 次獎勵廣告', en: 'Watch 1 rewarded ad' } },
 };
 
 // Weekly goals (reset Monday 00:00 local).
 export const WEEK_TASKS = {
   wplay10: { reward: 30, target: 10, label: { zh: '本週玩 10 局', en: 'Play 10 games' } },
   wdaily3: { reward: 25, target: 3, label: { zh: '本週完成 3 日挑戰', en: 'Clear 3 daily challenges' } },
-  wad5: { reward: 15, target: 5, label: { zh: '本週睇 5 次廣告', en: 'Watch 5 ads' } },
+  wad5: { reward: 15, target: 5, label: { zh: '本週觀看 5 次廣告', en: 'Watch 5 ads' } },
 };
 
 export const priceOf = (id) => PRICES[id] ?? 1;

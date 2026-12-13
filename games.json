@@ -17,7 +17,7 @@
       "demo": "https://fung2222.github.io/cyber-snake/?demo=1",
       "thumb": "assets/thumbs/cyber-snake.webp",
       "thumbAlt": {
-        "zh": "賽博蛇遊戲畫面：霓虹蛇喺發光網格上追住能量球",
+        "zh": "賽博蛇遊戲畫面：霓虹蛇在發光網格上追逐能量球",
         "en": "CYBER SNAKE gameplay: a neon snake chasing an energy orb across a glowing grid"
       },
       "status": "done",
@@ -33,7 +33,7 @@
         "action"
       ],
       "howto": {
-        "zh": "• 滑動或方向鍵轉向；唔可以 180° 掉頭\n• 食數據核長大，快速連食有連擊\n• Shift／B／衝刺掣：短爆發加速（有冷卻）\n• 食夠本關目標就升級；之後係無盡，背景主題會換\n• H 開關食物方向提示；P／Esc 暫停",
+        "zh": "• 滑動或方向鍵轉向；不可 180° 掉頭\n• 吃掉數據核會變長，快速連吃可獲連擊\n• Shift／B／衝刺鍵：短暫加速（有冷卻）\n• 達到本關目標即升級；其後為無盡模式，背景主題會更換\n• H 開關食物方向提示；P／Esc 暫停",
         "en": "• Swipe or arrow keys to turn (no 180° reverse)\n• Eat data cores to grow; quick chains score combos\n• Shift / B / BOOST for a short dash (cooldown)\n• Hit the level target to rank up; then endless with theme swaps\n• H toggles food-direction hint; P / Esc pauses"
       }
     },
@@ -67,7 +67,7 @@
         "puzzle"
       ],
       "howto": {
-        "zh": "• 任意位置滑動（或方向鍵／WASD）推晒所有方塊\n• 相同數字相撞就熔合成雙倍\n• 慢慢諗，冇時間限制；卡住可用復原\n• 長按滑動／脈衝掣／X：脈衝熔合相鄰同號\n• 熔出高倍數會換區域，永遠有下一個目標",
+        "zh": "• 任意位置滑動（或方向鍵／WASD）推動所有方塊\n• 相同數字相撞會熔合成雙倍\n• 可慢慢思考，沒有時間限制；卡住時可使用復原\n• 長按滑動／脈衝鍵／X：脈衝熔合相鄰同號方塊\n• 熔出高倍數會轉換區域，永遠有下一個目標",
         "en": "• Swipe anywhere (or arrows / WASD) to slide every cube\n• Equal numbers merge into double\n• No timer — think calmly; use Undo when stuck\n• Hold swipe / pulse / X for adjacent-only pulse merge\n• High merges open new zones; there is always a next goal"
       }
     },
@@ -85,7 +85,7 @@
       "url": "https://fung2222.github.io/corrupt-pet/?v=0.1.4",
       "thumb": "assets/thumbs/corrupt-pet.webp",
       "thumbAlt": {
-        "zh": "腐核寵遊戲畫面：Q版罪晶蛋站喺遠景霓虹城市夜空前",
+        "zh": "腐核寵遊戲畫面：Q 版罪晶蛋位於遠景霓虹城市夜空前",
         "en": "CORRUPT.PET: a Q-version sin-chip egg against a far neon cityscape"
       },
       "status": "wip",
@@ -105,7 +105,7 @@
         "casual"
       ],
       "howto": {
-        "zh": "• 撳罪晶蛋孵化，之後用行動養一隻邪惡電子寵\n• 留意五條錶：飢餓、穩定、過熱、忠誠、故障\n• 餵食／忽視／注入／接駁／懲罰會推高唔同路線\n• 忠誠穩 → 企業工蜂；故障餓 → 街頭病毒\n• 離線都會慢慢變化；熔掉可以再孵",
+        "zh": "• 點擊罪晶蛋孵化，之後透過行動飼養一隻邪惡電子寵物\n• 留意五條計量：飢餓、穩定、過熱、忠誠、故障\n• 餵食／忽視／注入／接駁／懲罰會推向不同路線\n• 忠誠穩定 → 企業工蜂；故障飢餓 → 街頭病毒\n• 離線亦會慢慢變化；熔掉後可再孵化",
         "en": "• Tap the sin-chip egg to hatch, then tend an evil cyber pet\n• Watch five meters: hunger, stability, heat, loyalty, glitch\n• Feed / Neglect / Inject / Jack-in / Punish steer the fork\n• Loyalty+stability → Corporate Drone; glitch+hunger → Street Virus\n• It simmers offline; melt fail lets you re-hatch"
       }
     },
@@ -139,7 +139,7 @@
         "memory"
       ],
       "howto": {
-        "zh": "• 開關會短暫預覽全部卡，記住先再翻\n• 撳兩張一樣就配對；連擊有加分\n• 冇時間限制；失誤越少星星越多\n• 透視可短暫睇晒牌；長按透視＝超載透視\n• 後段關卡會有錯亂／修飾器，保持冷靜",
+        "zh": "• 開關會短暫預覽全部卡牌，記住後再翻牌\n• 點擊兩張相同卡牌即可配對；連擊可加分\n• 沒有時間限制；失誤越少星星越多\n• 透視可短暫查看全部牌；長按透視＝超載透視\n• 後段關卡會出現錯亂／修飾器，請保持冷靜",
         "en": "• Each level previews every card briefly — memorise, then flip\n• Match two identical cards; streaks boost score\n• No timer; fewer misses mean more stars\n• Peek shows all cards briefly; hold Peek for Overload Peek\n• Later levels add scramble modifiers — stay calm"
       }
     },
@@ -158,7 +158,7 @@
       "demo": "https://fung2222.github.io/cyber-mini-pack/?demo=1",
       "thumb": "assets/thumbs/cyber-mini-pack.webp",
       "thumbAlt": {
-        "zh": "賽博小遊戲合集遊戲畫面：霓虹擂台上嘅包剪揼對決",
+        "zh": "賽博小遊戲合集遊戲畫面：霓虹擂台上的包剪揼對決",
         "en": "CYBER MINI PACK gameplay: a rock-paper-scissors round on a neon arena"
       },
       "status": "done",
@@ -173,7 +173,7 @@
         "mini"
       ],
       "howto": {
-        "zh": "• 一個 App 三個模式：包剪揼、過三關、神經反射\n• 包剪揼：出招對 AI；小心假訊號，可長按下注\n• 過三關：你係 ✕；打和都過關，後段有舞台修飾\n• 神經反射：綠先撳、洋紅唔好撳；留意三跑道同按住鬆手\n• 每個模式都有無盡挑戰",
+        "zh": "• 一個 App 三種模式：包剪揼、過三關、神經反射\n• 包剪揼：出招對抗 AI；小心假訊號，可長按下注\n• 過三關：你是 ✕；打和亦過關，後段有舞台修飾\n• 神經反射：綠色先按、洋紅不要按；留意三跑道及按住鬆手\n• 每個模式均有無盡挑戰",
         "en": "• Three modes in one app: RPS, Tic-Tac-Toe ladder, Reaction\n• RPS: beat AI tells; watch Fake Tell; hold to wager\n• Tic-Tac-Toe: you are X; draws clear stages; later stage mods\n• Reaction: tap green, skip magenta; tri-lane + hold-release rounds\n• Each mode has an endless climb"
       }
     },
@@ -192,7 +192,7 @@
       "demo": "https://fung2222.github.io/neon-stick-run/?demo=1",
       "thumb": "assets/thumbs/neon-stick-run.webp",
       "thumbAlt": {
-        "zh": "霓虹火柴人酷跑遊戲畫面：霓虹火柴人喺天台之間衝刺",
+        "zh": "霓虹火柴人酷跑遊戲畫面：霓虹火柴人在天台之間衝刺",
         "en": "NEON STICK RUN gameplay: a neon stick runner dashing across rooftops"
       },
       "status": "done",
@@ -211,7 +211,7 @@
         "action"
       ],
       "howto": {
-        "zh": "• 角色自動向前跑，單手操作\n• 撳／上掃＝跳（長按更高；半空再撳＝二段跳）\n• 下掃＝滑鏟；右掃＝衝刺／飛踢可撞無人機\n• 自動跨越矮箱；廣告牆可走壁；鈎點可擺盪\n• 關卡攞星，或者跑無盡衝距離",
+        "zh": "• 角色自動向前跑，單手操作\n• 點擊／上掃＝跳（長按更高；半空再點＝二段跳）\n• 下掃＝滑鏟；右掃＝衝刺／飛踢可撞無人機\n• 自動跨越矮箱；廣告牆可走壁；鈎點可擺盪\n• 關卡收集星星，或跑無盡模式衝距離",
         "en": "• Auto-run forward; one-thumb controls\n• Tap / swipe ↑ to jump (hold higher; mid-air = double jump)\n• Swipe ↓ slide; swipe → dash / kick drones\n• Auto-step low boxes; wall-run ads; swing on hooks\n• Clear staged maps for stars, or go endless for distance"
       }
     },
@@ -245,7 +245,7 @@
         "action"
       ],
       "howto": {
-        "zh": "• 任意位置拖動移動戰機；自動開火\n• 打敵機儲能量，撳「裂空斬」清彈幕兼重創巨獸\n• 拾取 P 火力、S 護盾、E 能量\n• 每 5 波打星海魔獸；護盾歸零就失敗（可復活一次）\n• 無盡波數一直有下一個挑戰",
+        "zh": "• 任意位置拖動以移動戰機；自動開火\n• 擊落敵機儲存能量，點擊「裂空斬」清除彈幕並重創巨獸\n• 拾取 P 火力、S 護盾、E 能量\n• 每 5 波迎戰星海魔獸；護盾歸零即失敗（可復活一次）\n• 無盡波數持續提供下一個挑戰",
         "en": "• Drag anywhere to fly your craft; auto-fire is always on\n• Build energy, then Rift Slash to clear bullets and hurt bosses\n• Pick up P power, S shield, E energy\n• Boss every 5 waves; shield zero fails the run (one revive)\n• Endless waves keep raising the next challenge"
       }
     },
@@ -279,7 +279,7 @@
         "strategy"
       ],
       "howto": {
-        "zh": "• 揀棋種：國際象棋、象棋、黑白棋、飛行棋\n• 撳棋子再撳目標格（綠＝可走，紅＝可食）\n• 飛行棋撳擲骰；對決動畫可撳跳過\n• 單指拖相機旋轉，捏合縮放\n• 每款棋都有無盡之塔同 AI 對手",
+        "zh": "• 選擇棋種：國際象棋、象棋、黑白棋、飛行棋\n• 點擊棋子再點擊目標格（綠＝可走，紅＝可吃）\n• 飛行棋點擊擲骰；對決動畫可點擊跳過\n• 單指拖動相機旋轉，雙指捏合縮放\n• 每款棋均有無盡之塔及 AI 對手",
         "en": "• Pick Chess, Xiangqi, Flip, or Sky Race\n• Tap a piece, then a legal square (green move / red capture)\n• Sky Race uses the dice button; tap to skip capture cinema\n• Drag to orbit the camera; pinch to zoom\n• Each game has an Endless Tower vs stronger AI"
       }
     },
@@ -298,7 +298,7 @@
       "demo": "https://fung2222.github.io/cyber-tower/?demo=1",
       "thumb": "assets/thumbs/cyber-tower.webp",
       "thumbAlt": {
-        "zh": "霓虹堡壘遊戲畫面：霓虹城市網格上嘅防禦塔攔截沿通道衝向核心嘅病毒",
+        "zh": "霓虹堡壘遊戲畫面：霓虹城市網格上的防禦塔攔截沿通道衝向核心的病毒",
         "en": "NEON BASTION gameplay: towers on a neon city grid stopping viruses on the path to the core"
       },
       "status": "done",
@@ -317,7 +317,7 @@
         "strategy"
       ],
       "howto": {
-        "zh": "• 病毒沿數據通道衝向核心，核心歸零就失守\n• 點發光格起塔；再點塔升級或出售\n• 五種塔：激光、冷凍、導彈、電弧、超頻節點\n• 可 1×／2× 加速；提早召喚下一波有獎\n• 戰役 8 圖攞星，或打無盡波數",
+        "zh": "• 病毒沿數據通道衝向核心，核心歸零即失守\n• 點擊發光格建造防禦塔；再點擊塔可升級或出售\n• 五種塔：激光、冷凍、導彈、電弧、超頻節點\n• 可切換 1×／2× 速度；提早召喚下一波可獲獎勵\n• 戰役 8 張地圖收集星星，或挑戰無盡波數",
         "en": "• Viruses rush the core along data lanes — core HP zero loses\n• Tap a lit pad to build; tap a tower to upgrade or sell\n• Five towers: laser, freeze, missile, arc, overclock node\n• Use 1×/2× speed; early-call the next wave for a bonus\n• Campaign maps for stars, or endless waves"
       }
     },
@@ -354,7 +354,7 @@
         "casual"
       ],
       "howto": {
-        "zh": "• 拖霓虹磚／彩球去正確管道堆疊歸位\n• 合法落點會亮綠環；非法會閃震\n• 清晒目標就過關；有悔棋同重開\n• 12 關之後係無盡模式\n• 手機請用較大觸控，慢慢堆",
+        "zh": "• 拖動霓虹磚／彩球至正確管道堆疊歸位\n• 合法落點會亮綠環；非法落點會閃震\n• 清空目標即過關；提供悔棋及重開\n• 12 關之後為無盡模式\n• 手機請使用較大觸控，慢慢堆疊",
         "en": "• Drag neon bricks / orbs into the right pipes to stack-clear\n• Valid drops show a green ring; illegal moves flash\n• Clear the board to win; Undo and Restart are available\n• 12 stages, then endless\n• Use larger hit targets on phone — stack patiently"
       }
     },
@@ -373,7 +373,7 @@
       "demo": "https://fung2222.github.io/neon-swarm/?demo=1",
       "thumb": "assets/thumbs/neon-swarm.webp",
       "thumbAlt": {
-        "zh": "失控飛碟遊戲畫面：青色圓碟飛碟喺實驗室禁區對抗軍隊",
+        "zh": "失控飛碟遊戲畫面：青色圓碟飛碟在實驗室禁區對抗軍隊",
         "en": "ROGUE UFO gameplay: a cyan saucer fleeing the army in a lab lockdown"
       },
       "status": "wip",
@@ -391,7 +391,7 @@
         "action"
       ],
       "howto": {
-        "zh": "• 你係一部脫離實驗室嘅飛碟\n• 虛擬搖桿移動；武器自動打\n• 拾取 X 經驗、H 修復、武器升級方塊\n• 完成 HUD 合約擊殺目標攞分\n• 存活越耐，來襲單位越多",
+        "zh": "• 你是一部脫離實驗室的飛碟\n• 虛擬搖桿移動；武器自動攻擊\n• 拾取 X 經驗、H 修復、武器升級方塊\n• 完成 HUD 合約擊殺目標以獲取分數\n• 存活越久，來襲單位越多",
         "en": "• You are a lab UFO on the run\n• Move with the virtual stick; guns fire on their own\n• Pick up X XP, H repair, and weapon upgrade cubes\n• Finish HUD contract kill goals for score\n• Longer runs draw more hunters"
       }
     },
@@ -410,7 +410,7 @@
       "demo": "https://fung2222.github.io/neon-stick-duel/?demo=1",
       "thumb": "assets/thumbs/neon-stick-duel.webp",
       "thumbAlt": {
-        "zh": "機甲雷台遊戲畫面：炭黑青能機甲劍士喺霓虹大賽舞台近身對打",
+        "zh": "機甲雷台遊戲畫面：炭黑青能機甲劍士在霓虹大賽舞台近身對打",
         "en": "MECH THUNDER ARENA gameplay: charcoal+cyan mech sword fighters dueling on a neon tournament stage"
       },
       "status": "done",
@@ -430,7 +430,7 @@
         "action"
       ],
       "howto": {
-        "zh": "• 揀職業：劍士／魔法師／拳師／刺客\n• 左搖桿走位；右掣攻擊連段、技能、跳、防禦\n• 攻擊連撳出 3–4 下；儲滿能量放必殺\n• 防禦＋方向＝閃避；空中可二段跳\n• 階梯十戰或無盡塔往上打",
+        "zh": "• 選擇職業：劍士／魔法師／拳師／刺客\n• 左搖桿走位；右側按鍵攻擊連段、技能、跳躍、防禦\n• 連續攻擊可打出 3–4 下；儲滿能量釋放必殺\n• 防禦＋方向＝閃避；空中可二段跳\n• 階梯十戰或無盡塔向上挑戰",
         "en": "• Pick Swordsman, Mage, Brawler, or Assassin\n• Left stick moves; right cluster: attack string, skills, jump, guard\n• Mash attack for 3–4 hits; fill the meter for Ult\n• Guard + direction = dodge; double-jump in air\n• Climb the 10-fight ladder or Endless Tower"
       }
     }
