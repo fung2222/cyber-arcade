@@ -434,6 +434,12 @@ const PIXEL_ICONS = {
     '..######..','.##.##.##.','.##.##.##.','.########.','..######..',
     '...####...','...####...','..##..##..','..........','..........'],
 };
+const PIXEL_COLORS = {
+  arcade: '#00e5ff', action: '#ff2bd6', puzzle: '#ffd75a', pet: '#8ff6dd',
+  casual: '#b48cff', memory: '#ff7ab8', mini: '#7cf0ff', runner: '#ffa24a',
+  shooter: '#9dff6b', board: '#c9d6ff', strategy: '#ffe066', tower: '#7ad0ff',
+  survivor: '#ff6b81', fighter: '#ffb347',
+};
 const PIXEL_FALLBACK = PIXEL_ICONS.mini;
 function pixelIcon(tag) {
   const rows = PIXEL_ICONS[tag] || PIXEL_FALLBACK;
@@ -441,10 +447,11 @@ function pixelIcon(tag) {
   rows.forEach((row, y) => {
     [...row].forEach((c, x) => {
       if (c === '.') return;
-      rects += `<rect x="${x}" y="${y}" width="1" height="1"${c === '+' ? ' opacity=".45"' : ''}/>`;
+      rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"${c === '+' ? ' opacity=".45"' : ''}/>`;
     });
   });
-  return `<svg class="ct-ico" viewBox="0 0 10 10" aria-hidden="true" focusable="false">${rects}</svg>`;
+  const color = PIXEL_COLORS[tag] || '#8ff6dd';
+  return `<svg class="ct-ico" viewBox="0 0 10 10" aria-hidden="true" focusable="false" style="color:${color}">${rects}</svg>`;
 }
 
 function shelfHead(label) {
@@ -466,7 +473,7 @@ function renderCatTiles() {
     b.type = 'button';
     b.className = 'cat-tile';
     b.dataset.tag = tag;
-    b.innerHTML = `<span class="ct-top">${pixelIcon(tag)}<span class="ct-n">${n}</span></span><span class="ct-name">${esc(t('tag.' + tag))}</span>`;
+    b.innerHTML = `<span class="ct-n">${n}</span>${pixelIcon(tag)}<span class="ct-name">${esc(t('tag.' + tag))}</span>`;
     b.onclick = () => { activeTag = tag; render(); };
     wrap.appendChild(b);
   }

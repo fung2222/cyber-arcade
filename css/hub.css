@@ -837,8 +837,8 @@ h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92
 
 .tasks-h.week-h { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
 
-.cat-tile { position: relative; min-height: 104px; }
+.cat-tile { position: relative; min-height: 128px; align-items: center; justify-content: center; gap: 8px; text-align: center; }
 .cat-tile .ct-top { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
-.cat-tile .ct-ico { width: 34px; height: 34px; color: #8ff6dd; shape-rendering: crispEdges; filter: drop-shadow(0 0 6px rgba(120, 255, 220, .35)); }
-.cat-tile .ct-n { position: absolute; right: 12px; top: 12px; }
-.cat-tile .ct-name { font-size: 13px; }
+.cat-tile .ct-ico { width: 58px; height: 58px; shape-rendering: crispEdges; filter: drop-shadow(0 0 6px currentColor); }
+.cat-tile .ct-n { position: absolute; right: 10px; top: 9px; font-size: 10px; opacity: .75; }
+.cat-tile .ct-name { font-size: 13px; letter-spacing: .04em; }
