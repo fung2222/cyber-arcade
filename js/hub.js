@@ -2,7 +2,7 @@
 import { i18n, t } from '../vendor/cyber-kit/core/i18n.js';
 import { showGameLoading } from '../vendor/cyber-kit/ui/game-loading.js?v=0.3.22';
 import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
-import './strings.js?v=0.5.10';
+import './strings.js?v=0.5.11';
 import { createEntitlements } from './entitlements.js';
 import { createCoins, TASKS, AD_COINS, priceOf } from './coins.js';
 
@@ -375,13 +375,39 @@ function paintCoins() {
 }
 
 // ---------------------------------------------------------------- list
+function shelfHead(label) {
+  const h = document.createElement('h3');
+  h.className = 'shelf-h';
+  h.textContent = label;
+  return h;
+}
+
+function renderCatTiles() {
+  const list = $('list');
+  list.appendChild(shelfHead(t('cat.pick')));
+  const wrap = document.createElement('div');
+  wrap.className = 'cat-tiles';
+  for (const tag of allTags()) {
+    const n = games.filter((g) => (g.tags || []).includes(tag)).length;
+    if (!n) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat-tile';
+    b.dataset.tag = tag;
+    b.innerHTML = `<span class="ct-name">${esc(t('tag.' + tag))}</span><span class="ct-n">${n}</span>`;
+    b.onclick = () => { activeTag = tag; render(); };
+    wrap.appendChild(b);
+  }
+  list.appendChild(wrap);
+}
+
 function renderCatBar() {
   const bar = $('cat-bar'); if (!bar) return;
-  const show = activeTab === 'cats';
+  const show = activeTab === 'cats' && activeTag !== 'all';
   bar.classList.toggle('hidden', !show);
   if (!show) return;
   const tags = ['all', ...allTags()];
-  bar.innerHTML = tags.map((tag) => {
+  bar.innerHTML = `<button type="button" class="cat-chip back" data-tag="all">← ${esc(t('cat.all'))}</button>` + tags.filter((x) => x !== 'all').map((tag) => {
     const label = tag === 'all' ? t('cat.all') : t('tag.' + tag);
     const on = activeTag === tag ? ' active' : '';
     return `<button type="button" class="cat-chip${on}" data-tag="${esc(tag)}">${esc(label)}</button>`;
@@ -461,7 +487,7 @@ function render() {
   const O = L() === 'zh' ? 'en' : 'zh';
   // Keep original catalog index for ranking polish (featured order from games.json)
   const indexOf = new Map(games.map((g, i) => [g.id, i]));
-  visible.forEach((g) => {
+  const renderCard = (g) => {
     const i = indexOf.get(g.id) ?? 0;
     const access = true;   // every game is free (no tiers, no trials)
     const state = '';
@@ -515,7 +541,20 @@ function render() {
       <div class="links links-pri">${btn}${howtoBtn}${demoBtn}</div></div>`;
     list.appendChild(el);
     wirePreview(el, g);
-  });
+  };
+  if (activeTab === 'cats' && activeTag === 'all') {
+    renderCatTiles();
+    setupTouchCenterPreview(list);
+    return;
+  }
+  if (activeTab === 'browse') {
+    const feat = visible.filter((g) => g.featured);
+    const rest = visible.filter((g) => !g.featured);
+    if (feat.length) { list.appendChild(shelfHead(t('shelf.featured'))); feat.forEach(renderCard); }
+    if (rest.length) { list.appendChild(shelfHead(t('shelf.all'))); rest.forEach(renderCard); }
+  } else {
+    visible.forEach(renderCard);
+  }
   setupTouchCenterPreview(list);
   list.querySelectorAll('[data-play]').forEach((b) => { b.onclick = () => withConfirmThen(() => onPlay(b.dataset.play), b); });
   list.querySelectorAll('[data-fav]').forEach((b) => {

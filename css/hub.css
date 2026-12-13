@@ -822,3 +822,15 @@ h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92
   border-radius: 50%; background: #ffd75a; box-shadow: 0 0 8px #ffd75a; animation: coinDrop .42s ease-in forwards; }
 @keyframes coinChipPulse { 0% { transform: translateY(-50%) scale(1); } 35% { transform: translateY(-50%) scale(1.12); } 100% { transform: translateY(-50%) scale(1); } }
 @keyframes coinDrop { 0% { transform: translateY(0) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(30px) scale(1); opacity: 0; } }
+
+/* shelves + category tiles (browse / categories split) */
+.shelf-h { margin: 6px 0 10px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8b93a7; font-weight: 700; }
+.shelf-h:not(:first-child) { margin-top: 18px; }
+.cat-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cat-tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px;
+  min-height: 88px; padding: 12px; cursor: pointer; color: #fff; text-align: left;
+  border: 1px solid rgba(0, 229, 255, .35); background: rgba(0, 229, 255, .06); }
+.cat-tile:active { transform: translateY(1px); }
+.cat-tile .ct-name { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.cat-tile .ct-n { font-size: 11px; color: #8ff6dd; letter-spacing: .1em; }
+.cat-chip.back { border-color: rgba(255, 255, 255, .28); color: #cfd6e6; }
