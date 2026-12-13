@@ -834,3 +834,11 @@ h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92
 .cat-tile .ct-name { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
 .cat-tile .ct-n { font-size: 11px; color: #8ff6dd; letter-spacing: .1em; }
 .cat-chip.back { border-color: rgba(255, 255, 255, .28); color: #cfd6e6; }
+
+.tasks-h.week-h { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+
+.cat-tile { position: relative; min-height: 104px; }
+.cat-tile .ct-top { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
+.cat-tile .ct-ico { width: 34px; height: 34px; color: #8ff6dd; shape-rendering: crispEdges; filter: drop-shadow(0 0 6px rgba(120, 255, 220, .35)); }
+.cat-tile .ct-n { position: absolute; right: 12px; top: 12px; }
+.cat-tile .ct-name { font-size: 13px; }

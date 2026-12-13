@@ -4,7 +4,7 @@ import { showGameLoading } from '../vendor/cyber-kit/ui/game-loading.js?v=0.3.22
 import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
 import './strings.js?v=0.5.11';
 import { createEntitlements } from './entitlements.js';
-import { createCoins, TASKS, AD_COINS, priceOf } from './coins.js';
+import { createCoins, TASKS, WEEK_TASKS, AD_COINS, priceOf } from './coins.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -362,7 +362,20 @@ function paintCoins() {
     return `<div class="task${done ? ' is-done' : ''}"><span class="tk-name">${esc(t('tasks.' + key))}</span>${right}</div>`;
   }).join('')
   + `<div class="task ad-task"><span class="tk-name">${esc(t('coins.label'))}</span>`
-  + `<button type="button" class="tk-ad" id="btn-ad-coins">${esc(t('tasks.watchAd', { n: AD_COINS }))}</button></div>`;
+  + `<button type="button" class="tk-ad" id="btn-ad-coins">${esc(t('tasks.watchAd', { n: AD_COINS }))}</button></div>`
+  + `<div class="tasks-h week-h">${esc(t('tasks.week'))}</div>`
+  + Object.keys(WEEK_TASKS).map((key) => {
+    const T = WEEK_TASKS[key];
+    const done = coins.weekDone(key);
+    const claimed = st.wClaimed[key] === st.week;
+    const right = claimed ? `<span class="tk-done">${esc(t('tasks.claimed'))}</span>`
+      : done ? `<button type="button" class="tk-claim" data-claim-week="${key}">${esc(t('tasks.claim', { n: T.reward }))}</button>`
+      : `<span class="tk-prog">${coins.weekProgress(key)}/${T.target}</span>`;
+    return `<div class="task${done ? ' is-done' : ''}"><span class="tk-name">${esc(t('tasks.' + key))}</span>${right}</div>`;
+  }).join('');
+  row.querySelectorAll('[data-claim-week]').forEach((b) => {
+    b.onclick = () => { const r = coins.claimWeek(b.dataset.claimWeek); if (r.ok) { toast(t('coins.got', { n: r.gained })); paintCoins(); } };
+  });
   row.querySelectorAll('[data-claim]').forEach((b) => {
     b.onclick = () => { const r = coins.claim(b.dataset.claim); if (r.ok) { toast(t('coins.got', { n: r.gained })); paintCoins(); } };
   });
@@ -375,6 +388,65 @@ function paintCoins() {
 }
 
 // ---------------------------------------------------------------- list
+
+// 10x10 pixel-art glyphs for category tiles ('#' = bright, '+' = dim, '.' = empty)
+const PIXEL_ICONS = {
+  arcade: [
+    '..........','....#.....','...###....','....#.....','....#.....',
+    '....#.....','..#####...','..#...#...','..#####...','..........'],
+  action: [
+    '.....++...','....##....','...##.....','..#####...','.....##...',
+    '....##....','...##.....','..##......','.#........','..........'],
+  puzzle: [
+    '..####....','..#..#....','####..####','#..#..#..#','#..#..#..#',
+    '####..####','..#..#....','..####....','..........','..........'],
+  pet: [
+    '..#....#..','.##....##.','.#......#.','.#.#..#.#.','.#......#.',
+    '.#..##..#.','..#....#..','...####...','..........','..........'],
+  casual: [
+    '..######..','..#....#..','..#.##.#..','..#....#..','..#.##.#..',
+    '..#....#..','..######..','..........','..........','..........'],
+  memory: [
+    '.###..###.','.#.#..#.#.','.#.#..#.#.','.###..###.','..........',
+    '.###..###.','.#.#..#.#.','.#.#..#.#.','.###..###.','..........'],
+  mini: [
+    '..####....','..#..#....','..####....','..........','..####....',
+    '..#..#....','..####....','..........','..........','..........'],
+  runner: [
+    '.......##.','......##..','.....##...','..#######.','.....##...',
+    '....##....','...##.....','..##......','.#........','..........'],
+  shooter: [
+    '....##....','....##....','..######..','..##..##..','###....###',
+    '###....###','..##..##..','..######..','....##....','....##....'],
+  board: [
+    '##########','#........#','#.##..#..#','#.##..#..#','#........#',
+    '#..#..##.#','#..#..##.#','#........#','##########','..........'],
+  strategy: [
+    '..#.......','..#######.','..#.....#.','..#.....#.','..#.......',
+    '..#.......','..#.......','..#.......','..#.......','..........'],
+  tower: [
+    '...####...','...#..#...','.########.','.#......#.','.####..##.',
+    '.#......#.','.########.','.#......#.','.########.','..........'],
+  survivor: [
+    '..........','..##..##..','.####.###.','.########.','.########.',
+    '..######..','...####...','....##....','..........','..........'],
+  fighter: [
+    '..######..','.##.##.##.','.##.##.##.','.########.','..######..',
+    '...####...','...####...','..##..##..','..........','..........'],
+};
+const PIXEL_FALLBACK = PIXEL_ICONS.mini;
+function pixelIcon(tag) {
+  const rows = PIXEL_ICONS[tag] || PIXEL_FALLBACK;
+  let rects = '';
+  rows.forEach((row, y) => {
+    [...row].forEach((c, x) => {
+      if (c === '.') return;
+      rects += `<rect x="${x}" y="${y}" width="1" height="1"${c === '+' ? ' opacity=".45"' : ''}/>`;
+    });
+  });
+  return `<svg class="ct-ico" viewBox="0 0 10 10" aria-hidden="true" focusable="false">${rects}</svg>`;
+}
+
 function shelfHead(label) {
   const h = document.createElement('h3');
   h.className = 'shelf-h';
@@ -394,7 +466,7 @@ function renderCatTiles() {
     b.type = 'button';
     b.className = 'cat-tile';
     b.dataset.tag = tag;
-    b.innerHTML = `<span class="ct-name">${esc(t('tag.' + tag))}</span><span class="ct-n">${n}</span>`;
+    b.innerHTML = `<span class="ct-top">${pixelIcon(tag)}<span class="ct-n">${n}</span></span><span class="ct-name">${esc(t('tag.' + tag))}</span>`;
     b.onclick = () => { activeTag = tag; render(); };
     wrap.appendChild(b);
   }

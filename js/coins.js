@@ -28,17 +28,37 @@ export const TASKS = {
   ad1: { reward: 4, label: { zh: '睇 1 次獎勵廣告', en: 'Watch 1 rewarded ad' } },
 };
 
+// Weekly goals (reset Monday 00:00 local).
+export const WEEK_TASKS = {
+  wplay10: { reward: 30, target: 10, label: { zh: '本週玩 10 局', en: 'Play 10 games' } },
+  wdaily3: { reward: 25, target: 3, label: { zh: '本週完成 3 日挑戰', en: 'Clear 3 daily challenges' } },
+  wad5: { reward: 15, target: 5, label: { zh: '本週睇 5 次廣告', en: 'Watch 5 ads' } },
+};
+
 export const priceOf = (id) => PRICES[id] ?? 1;
 
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const blank = (day) => ({ v: 1, coins: START_COINS, day, plays: 0, dailyDone: false, adWatched: false, adCoins: 0, pending: null, claimed: {} });
+const weekKey = (d = new Date()) => {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const day = (t.getDay() + 6) % 7;              // Monday = 0
+  t.setDate(t.getDate() - day);
+  const y = t.getFullYear(), m = String(t.getMonth() + 1).padStart(2, '0'), dd = String(t.getDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;                       // key = that week's Monday
+};
+const blank = (day, week = weekKey()) => ({ v: 1, coins: START_COINS, day, week,
+  plays: 0, dailyDone: false, adWatched: false, adCoins: 0, pending: null, claimed: {},
+  wPlays: 0, wDailyDays: 0, wAds: 0, wClaimed: {} });
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) }; };
 
-function sanitize(raw, day) {
-  const b = blank(day);
+function sanitize(raw, day, wk) {
+  const b = blank(day, wk);
   if (!raw || typeof raw !== 'object') return b;
   const s = { ...b };
   if (Number.isFinite(raw.coins) && raw.coins >= 0) s.coins = Math.floor(raw.coins);
+  if (raw.week === wk) {
+    for (const k of ['wPlays', 'wDailyDays', 'wAds']) if (Number.isFinite(raw[k]) && raw[k] >= 0) s[k] = Math.floor(raw[k]);
+    if (raw.wClaimed && typeof raw.wClaimed === 'object') s.wClaimed = { ...raw.wClaimed };
+  }
   if (raw.day === day) {                       // day-specific counters reset at midnight
     for (const k of ['plays', 'adCoins']) if (Number.isFinite(raw[k]) && raw[k] >= 0) s[k] = Math.floor(raw[k]);
     s.dailyDone = !!raw.dailyDone;
@@ -54,7 +74,7 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
   const read = () => {
     let raw = null;
     try { raw = JSON.parse(store.getItem(COIN_KEY) || 'null'); } catch { raw = null; }
-    return sanitize(raw, dayKey(now()));
+    return sanitize(raw, dayKey(now()), weekKey(now()));
   };
   const write = (s) => { try { store.setItem(COIN_KEY, JSON.stringify(s)); } catch { /* blocked */ } };
   const subs = new Set();
@@ -80,7 +100,7 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
       const cost = priceOf(id);
       if (s.coins < cost) return { ok: false, reason: 'short', cost, coins: s.coins };
       s.coins -= cost;
-      s.plays += 1;
+      s.plays += 1; s.wPlays += 1;
       s.pending = { gameId: id, cost, at: now().getTime() };
       write(s); emit();
       return { ok: true, cost, coins: s.coins };
@@ -109,7 +129,7 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
     adReward() {
       const s = api.state;
       if (s.adCoins >= AD_DAILY_CAP) return { ok: false, reason: 'cap', coins: s.coins };
-      s.coins += AD_COINS; s.adCoins += 1; s.adWatched = true;
+      s.coins += AD_COINS; s.adCoins += 1; s.adWatched = true; s.wAds += 1;
       write(s); emit();
       return { ok: true, gained: AD_COINS, coins: s.coins, left: AD_DAILY_CAP - s.adCoins };
     },
@@ -118,7 +138,7 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
       if (!done) return;
       const s = api.state;
       if (s.dailyDone) return;
-      s.dailyDone = true; write(s); emit();
+      s.dailyDone = true; s.wDailyDays += 1; write(s); emit();
     },
     taskDone(key) {
       const s = api.state;
@@ -126,6 +146,22 @@ export function createCoins({ storage, now = () => new Date() } = {}) {
       if (key === 'daily') return !!s.dailyDone;
       if (key === 'ad1') return !!s.adWatched;
       return false;
+    },
+    weekDone(key) {
+      const s = api.state, T = WEEK_TASKS[key];
+      if (!T) return false;
+      return ({ wplay10: s.wPlays, wdaily3: s.wDailyDays, wad5: s.wAds })[key] >= T.target;
+    },
+    weekProgress(key) {
+      const s = api.state, T = WEEK_TASKS[key];
+      return T ? Math.min(T.target, ({ wplay10: s.wPlays, wdaily3: s.wDailyDays, wad5: s.wAds })[key] || 0) : 0;
+    },
+    claimWeek(key) {
+      const s = api.state;
+      if (!WEEK_TASKS[key] || !api.weekDone(key) || s.wClaimed[key] === s.week) return { ok: false };
+      s.coins += WEEK_TASKS[key].reward; s.wClaimed[key] = s.week;
+      write(s); emit();
+      return { ok: true, gained: WEEK_TASKS[key].reward, coins: s.coins };
     },
     claim(key) {
       const s = api.state;

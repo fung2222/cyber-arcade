@@ -1,7 +1,7 @@
 // Coin economy — node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCoins, START_COINS, AD_COINS, AD_DAILY_CAP, priceOf, COIN_KEY, TASKS } from '../js/coins.js';
+import { createCoins, START_COINS, AD_COINS, AD_DAILY_CAP, priceOf, COIN_KEY, TASKS, WEEK_TASKS } from '../js/coins.js';
 
 function fakeStorage(init = {}) {
   const m = new Map(Object.entries(init));
@@ -100,4 +100,26 @@ test('pending run survives a reload (no lost coins)', () => {
   assert.equal(c2.balance(), 15);
   assert.equal(c2.refundPending(), 5);
   assert.equal(c2.balance(), 20);
+});
+
+test('weekly goals track plays and pay once per week', () => {
+  const c = createCoins({ storage: fakeStorage(), now: at(10, 14) });
+  for (let i = 0; i < WEEK_TASKS.wplay10.target; i++) c.spend('data-fuse');
+  assert.equal(c.weekDone('wplay10'), true);
+  const r = c.claimWeek('wplay10');
+  assert.equal(r.ok, true);
+  assert.equal(r.gained, WEEK_TASKS.wplay10.reward);
+  assert.equal(c.claimWeek('wplay10').ok, false, 'weekly claim once');
+});
+
+test('weekly counters reset on a new week, coins carry', () => {
+  const storage = fakeStorage();
+  let now = new Date(2026, 11, 13, 10);         // Sunday
+  const c = createCoins({ storage, now: () => now });
+  c.spend('data-fuse'); c.spend('data-fuse');
+  assert.equal(c.state.wPlays, 2);
+  const coinsBefore = c.balance();
+  now = new Date(2026, 11, 14, 10);              // Monday → new week
+  assert.equal(c.state.wPlays, 0);
+  assert.equal(c.balance(), coinsBefore);
 });
