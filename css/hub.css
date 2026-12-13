@@ -786,7 +786,7 @@ footer {
 .ad-task { border-top: 1px solid rgba(255, 255, 255, .07); padding-top: 7px; }
 
 /* coin icon + insert-coin button */
-.play-main { display: inline-flex; align-items: center; gap: 10px; }
+.play-main { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
 .play-main .pc-cost { display: inline-flex; align-items: center; gap: 4px; color: #ffd75a; }
 .play-main .pc-cost b { font-size: 14px; font-variant-numeric: tabular-nums; }
 .play-main .pc-go { color: #fff; letter-spacing: .08em; }
