@@ -467,7 +467,7 @@ function render() {
     const thumb = `<figure class="thumb${g.preview ? ' has-preview' : ''}${g.thumb ? '' : ' no-img'}">${g.thumb ? `<img src="${esc(g.thumb)}" alt="${esc(alt)}" loading="lazy" decoding="async" width="640" height="360">` : ''}${preview}
       <div class="ov ov-tl">${state}${featPill}${wipPill}</div>
       ${verOv}${favBtn}</figure>`;
-    const btn = `<button class="play-main" data-play="${esc(g.id)}">${COIN_SVG}<span>${esc(t('playCoin', { n: priceOf(g.id) }))}</span></button>`;
+    const btn = `<button class="play-main" data-play="${esc(g.id)}"><span class="pc-cost">${COIN_SVG}<b>${priceOf(g.id)}</b></span><span class="pc-go">${esc(t('startNow'))}</span></button>`;
     const howtoBtn = g.howto
       ? `<button type="button" class="howto" data-howto="${esc(g.id)}">${esc(t('howto'))}</button>`
       : '';

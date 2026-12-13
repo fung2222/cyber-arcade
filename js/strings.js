@@ -22,7 +22,7 @@ i18n.add({
   'tier.free': ['免費', 'FREE'], 'tier.silver': ['銀級', 'SILVER'], 'tier.gold': ['金級', 'GOLD'],
   'badge.free': ['免費 FREE', 'FREE'], 'badge.silver': ['銀 SILVER', 'SILVER'], 'badge.gold': ['金 GOLD', 'GOLD'],
   adsOn: ['<span class="nw">免費版：</span><span class="nw">只喺完局等自然停頓位先會有廣告</span>', '<span class="nw">Free:</span> <span class="nw">ads only at natural breaks</span> <span class="nw">(e.g. game over)</span>'], adsOff: ['<span class="nw">已移除強制廣告</span> · <span class="nw">獎勵廣告仍然係自選</span>', '<span class="nw">Forced ads removed</span> · <span class="nw">rewarded ads stay optional</span>'],
-  play: ['開始玩', 'PLAY'], tryIt: ['試玩', 'TRY'], unlocked: ['已解鎖', 'UNLOCKED'], locked: ['未解鎖', 'LOCKED'],
+  play: ['開始玩', 'PLAY'], startNow: ['開始', 'START'], tryIt: ['試玩', 'TRY'], unlocked: ['已解鎖', 'UNLOCKED'], locked: ['未解鎖', 'LOCKED'],
   trialLeft: ['試玩 · 今日剩 {n}/{max} 次', 'TRIAL · {n}/{max} left today'], trialNone: ['今日試玩已用完', 'No trials left today'],
   trialTitle: ['{tier}遊戲試玩', '{tier} GAME TRIAL'], trialBody: ['「{name}」屬於{tier}。免費玩家每日可以試玩 {max} 次，今日仲有 {n} 次。', '"{name}" is a {tier} game. Free players get {max} trial runs a day — {n} left today.'],
   trialRule: ['試玩規則：{rule}', 'Trial rule: {rule}'], startTrial: ['開始試玩', 'START TRIAL'], cancel: ['取消', 'CANCEL'], close: ['關閉', 'CLOSE'],

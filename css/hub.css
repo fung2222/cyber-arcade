@@ -772,7 +772,7 @@ footer {
 }
 
 /* ---- coin wallet + daily tasks (2026-12 economy) ---- */
-#hub-header { position: relative; }
+#hub-header { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 14px 2px; }
 .daily-tasks { margin: 0 0 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
   border: 1px solid rgba(255, 255, 255, .08); background: rgba(10, 6, 24, .5); }
 .tasks-h { font-size: 10px; letter-spacing: .18em; color: #8b93a7; text-transform: uppercase; }
@@ -786,12 +786,16 @@ footer {
 .ad-task { border-top: 1px solid rgba(255, 255, 255, .07); padding-top: 7px; }
 
 /* coin icon + insert-coin button */
-.play-main { display: inline-flex; align-items: center; gap: 6px; }
-.play-main .coin-ico { width: 14px; height: 14px; flex: 0 0 auto; }
+.play-main { display: inline-flex; align-items: center; gap: 10px; }
+.play-main .pc-cost { display: inline-flex; align-items: center; gap: 4px; color: #ffd75a; }
+.play-main .pc-cost b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.play-main .pc-go { color: #fff; letter-spacing: .08em; }
+.play-main .coin-ico { width: 15px; height: 15px; flex: 0 0 auto; }
 
 /* ---- square coin box (top-left) + neon breathing halo on the logo ---- */
-#hub-header { padding-left: 0; }
-.coin-chip { position: absolute; left: max(10px, env(safe-area-inset-left)); top: 10px; width: 58px; height: 58px;
+.hdr-ico { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 10px; box-shadow: 0 0 12px rgba(0, 229, 255, .28); }
+#hub-header h1 { flex: 1 1 auto; margin: 0; min-width: 0; }
+.coin-chip { position: static; flex: 0 0 auto; width: 58px; height: 58px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; z-index: 5;
   border-radius: 14px; border: 1px solid rgba(255, 215, 90, .5); background: rgba(18, 12, 30, .72);
   box-shadow: 0 0 14px rgba(255, 215, 90, .18), inset 0 0 10px rgba(255, 215, 90, .08); }
