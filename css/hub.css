@@ -847,3 +847,8 @@ h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92
 .cat-tile .ct-ico { width: 58px; height: 58px; shape-rendering: crispEdges; filter: drop-shadow(0 0 6px currentColor); }
 .cat-tile .ct-n { position: absolute; right: 10px; top: 9px; font-size: 10px; opacity: .75; }
 .cat-tile .ct-name { font-size: 13px; letter-spacing: .04em; }
+
+/* pixel tab icons (unified with the fab joystick) */
+.tabbar .tab .tab-pix { width: 22px; height: 22px; display: block; shape-rendering: crispEdges; }
+.tabbar .tab.active .tab-pix, .tabbar .tab[aria-selected="true"] .tab-pix { filter: drop-shadow(0 0 6px currentColor); }
+@media (max-width: 400px) { .tabbar .tab .tab-pix { width: 20px; height: 20px; } }
