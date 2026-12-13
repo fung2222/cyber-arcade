@@ -4,6 +4,8 @@
 
 > 一系列賽博朋克 3D 小遊戲 · 適合搭車時玩幾分鐘 · 手機優先，電腦都玩得 · Three.js
 
+> **遊戲架構 2026-12：** [`docs/GAME-ARCHITECTURE-2026-12.md`](docs/GAME-ARCHITECTURE-2026-12.md)（加遊戲契約＋一鍵打包 `tools/build-bundle.mjs`，共用一份 cyber-kit）。
+
 > **長遠藍圖 2026-12：** [`docs/BLUEPRINT-2026-12.md`](docs/BLUEPRINT-2026-12.md)（先用 DATA FUSE 證明留存，才做 Android 大廳 App；廣告係 bonus）。
 
 > **Product split 2026-10-25:** Hub = **short casual cyberpunk mini-games** only. **機甲雷台** (`neon-stick-duel`) is a **standalone Play fighter** — see [`docs/PRODUCT-SPLIT.md`](docs/PRODUCT-SPLIT.md).
