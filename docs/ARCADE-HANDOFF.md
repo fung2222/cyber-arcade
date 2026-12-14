@@ -1,3 +1,5 @@
+> **2026-12-14 最新狀態：** 架構已完成，等 Roy 逐隻遊戲審核。交接與下一步計劃見 [`HANDOVER-2026-12-14.md`](HANDOVER-2026-12-14.md)。
+
 > **2026-10-25 product split:** hub = casual mini-games only; **機甲雷台** (`neon-stick-duel`) = standalone Play fighter. See [`PRODUCT-SPLIT.md`](PRODUCT-SPLIT.md).
 
 # 電玩次元 Game Dimension（前稱 CYBER ARCADE） — Handoff
