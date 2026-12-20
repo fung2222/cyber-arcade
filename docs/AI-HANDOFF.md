@@ -89,3 +89,10 @@ Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
   - **Bug 修正 v0.5.31**：`.ob { display:grid }` 排喺 `.hidden { display:none }` 後面（同特異度）→ 加 `hidden` class 都照樣顯示，Roy 報「按開始入唔到」。已加 `.ob.hidden { display:none !important }`；`tests/onboard.py` 改為量 `getComputedStyle(...).display`（唔再只查 class）。**教訓：新 overlay 要檢查 `display` 生效值，唔好只係 class。**
   - **下一步（Roy 2026-12-20 要求）**：全球排名頁（Top 20 + 自己名次，要靚）—— 未開始，要後端（Cloudflare Worker / Firebase 未定）。
 - **2026-12-20 · 瀏覽頁平鋪（v0.5.32 / hub.js 0.7.8）** — 依 Roy：刪走「精選」「全部遊戲」兩個 shelf 小標題，精選排先、其餘跟目錄次序，一個平鋪格；精選角標保留喺卡內（`.state.featured`）。`#hub-header` padding 上下都 26px、`main` 頂 padding 改 0 → 大標題上下留白一致（量過 cardTop == hdrBot）。守門：`tests/hub-grid.py` 加「冇 `.shelf-h`」。
+- **2026-12-20 · 排行榜彈窗 + 控制台 SFX + Hub BGM（v0.5.33 / hub.js 0.7.9 / ranking.js）**
+  - 每張卡新增「排行」掣（`.rank-btn`，`data-rank`）→ `openBoard(g)`：`#modal` sheet 內 `#rb-list` 可捲動 Top 20（頭三名金/銀/銅），底部 `#rb-me` 顯示「你 · 第 N 名 / 名 / 分數 · 第 X 關」。ES/EN 字串 `rank.*`。
+  - 資料層 `js/ranking.js`：`RANK_API` 留空 → **示範資料**（畫面有黃框「示範資料 · 後台未接」）；設好 Cloudflare Worker URL 就自動用真數據（`GET {RANK_API}/board?game=&limit=` → `{rows,me}`；`submitScore()` 已寫好但未接）。
+  - **SFX**：全域 `pointerdown` 委派 → `uiSfx('tap'|'tab'|'primary'|'back')`（科幻控制台聲）；已移除 4 個舊 `hubAudio.click()` 避免雙聲。
+  - **BGM**：`HUB_BGM` preset（bpm 126、four-on-the-floor、eighths bass、arp）由第一個手勢起一直播；`hubBgmOn` 令卡 dwell 唔再 stop/換 preset（除非該遊戲有 bgm 檔）。
+  - 測試 `tests/rank.py`（ALL PASSED，local）；截圖 `40-rank.png` vision 睇過。
+  - **未接**：Cloudflare Worker（等 Roy Windows Hermes 開機 → token）；遊戲完局報分（submitScore）；贏局回幣。

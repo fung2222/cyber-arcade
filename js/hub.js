@@ -2,9 +2,10 @@
 import { i18n, t } from '../vendor/cyber-kit/core/i18n.js';
 import { showGameLoading } from '../vendor/cyber-kit/ui/game-loading.js?v=0.3.22';
 import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
-import './strings.js?v=0.5.14';
+import './strings.js?v=0.5.15';
 import { createEntitlements } from './entitlements.js';
 import { createCoins, TASKS, WEEK_TASKS, AD_COINS, priceOf } from './coins.js';
+import { fetchBoard } from './ranking.js?v=1';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -138,6 +139,14 @@ function gamesForView() {
 const reduceMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hubAudio = new SynthAudio({ music: 'chill', musicTrimDb: -4, sfxTrimDb: -2 });
 let audioUnlocked = false, bgmStarted = false;
+let hubBgmOn = false;
+// Hub BGM (Roy 2026-12-20: 緊湊澎湃) — faster, four-on-the-floor synthwave bed that plays from the first
+// gesture and keeps going while browsing (card previews no longer take it over unless the game ships bgm audio).
+const HUB_BGM = { bpm: 126, bpmPerLevel: 0, bpmMax: 126, roots: [45, 48, 43, 41], chords: [[0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 3, 7]], kick: 'four', hats: true, bass: 'eighths', arp: true, pad: 0.02, gain: 0.4, trimDb: 4.6 };
+function startHubBgm() {
+  if (readMuted() || reduceMotion()) return;
+  try { hubAudio.preset = HUB_BGM; hubAudio.startMusic(); hubBgmOn = true; bgmStarted = true; } catch { /* */ }
+}
 let cardBgmId = null;          // game id owning current card preview BGM
 let cardHtmlAudio = null;      // HTMLAudioElement when using file preview
 let cardHtmlFade = null;
@@ -147,8 +156,43 @@ function unlockAudio() {
   audioUnlocked = true;
   hubAudio.init();
   try { hubAudio.setMuted(readMuted()); } catch { /* */ }
-  // intentionally no startMusic here — card dwell owns ambient/preview BGM
+  startHubBgm(); // hub BGM now owns the bed (card dwell previews keep their video; no preset swap)
 }
+
+// ---- sci-fi console SFX for every button (Roy 2026-12-20: 控制太空船聲效) ----
+// One delegated pointerdown listener covers every button/tab/link; existing per-handler click() calls were removed.
+function uiSfx(kind = 'tap') {
+  if (!audioUnlocked || readMuted()) return;
+  try {
+    const a = hubAudio;
+    if (kind === 'tab') {
+      a.osc({ type: 'square', f: 300, f2: 170, dur: 0.07, vol: 0.05, lp: 1700 });
+      a.osc({ type: 'sine', f: 1280, t: 0.03, dur: 0.09, vol: 0.045 });
+      a.noiseHit({ dur: 0.05, vol: 0.02, type: 'bandpass', f: 2200, f2: 700, q: 1.2 });
+    } else if (kind === 'primary') {
+      a.osc({ type: 'sawtooth', f: 420, f2: 1500, dur: 0.16, vol: 0.06, lp: 5200 });
+      a.osc({ type: 'square', f: 2400, t: 0.1, dur: 0.09, vol: 0.04 });
+      a.noiseHit({ t: 0.02, dur: 0.12, vol: 0.03, type: 'bandpass', f: 1400, f2: 5200, q: 1.4 });
+    } else if (kind === 'back') {
+      a.osc({ type: 'triangle', f: 1100, f2: 260, dur: 0.14, vol: 0.05 });
+      a.noiseHit({ dur: 0.09, vol: 0.025, type: 'bandpass', f: 2400, f2: 700 });
+    } else {
+      a.osc({ type: 'square', f: 1750, f2: 900, dur: 0.06, vol: 0.05, lp: 6000 });
+      a.noiseHit({ t: 0.01, dur: 0.04, vol: 0.025, f: 5200 });
+    }
+  } catch { /* audio optional */ }
+}
+document.addEventListener('pointerdown', (e) => {
+  const t = e.target;
+  const el = t && t.closest ? t.closest('button, a, [role="tab"]') : null;
+  if (!el || el.disabled) return;
+  if (!audioUnlocked) unlockAudio();
+  let kind = 'tap';
+  if (el.matches('.tab')) kind = 'tab';
+  else if (el.matches('.play-main')) kind = 'primary';
+  else if (el.matches('.ghost, .ob-close, .rb-close')) kind = 'back';
+  uiSfx(kind);
+}, true);
 
 function musicPresetFor(g) {
   const named = String(g?.music || '').toLowerCase();
@@ -177,6 +221,7 @@ function stopHtmlCardAudio(fadeSec = 0.2) {
 }
 
 function stopSynthCardBgm(fadeSec = 0.25) {
+  if (hubBgmOn) return; // hub BGM owns the bed now
   if (!bgmStarted) return;
   try { hubAudio.stopMusic(fadeSec); } catch { /* */ }
   bgmStarted = false;
@@ -223,23 +268,16 @@ function startCardBgm(g) {
     }
     return;
   }
-  // No file clip yet — reuse kit SynthAudio music at normal rate (drive/chill).
-  try {
-    const preset = musicPresetFor(g);
-    hubAudio.preset = MUSIC[preset] || MUSIC.chill;
-    hubAudio.startMusic();
-    bgmStarted = true;
-  } catch {
-    cardBgmId = null;
-    bgmStarted = false;
-  }
+  // No file clip for this game — keep the hub BGM bed going (no per-card preset swap).
+  cardBgmId = null;
+  if (!hubBgmOn) startHubBgm();
 }
 
 function applyMute(muted) {
   writeMuted(!!muted);
   try { hubAudio.setMuted(!!muted); } catch { /* */ }
   if (muted) stopCardBgm(0.15);
-  // unmute: wait for next card dwell — do not auto-restart hub music
+  else if (audioUnlocked) startHubBgm();
   syncMuteBtn();
 }
 function syncMuteBtn() {
@@ -326,6 +364,42 @@ function openHowto(g) {
     closeSheet();
     withConfirmThen(() => onPlay(g.id), btn);
   };
+}
+
+// Global ranking popup (per card): top 20 scrollable + your own row pinned at the bottom.
+async function openBoard(g) {
+  const s = openSheet(`<div class="rb">
+    <div class="rb-kicker">GLOBAL RANK</div>
+    <h2>${esc(t('rank.title', { name: g.name[L()] }))}</h2>
+    <p class="rb-sub">${esc(t('rank.sub'))}</p>
+    <div class="rb-badge hidden" id="rb-badge"></div>
+    <div class="rb-list" id="rb-list"><div class="rb-empty">…</div></div>
+    <div class="rb-me" id="rb-me"></div>
+    <div class="row"><button class="ghost rb-close" id="rb-close">${esc(t('close'))}</button></div>
+  </div>`, { small: true });
+  s.querySelector('#rb-close').onclick = () => closeSheet();
+  let data;
+  try { data = await fetchBoard(g.id); } catch { data = { demo: true, rows: [], me: null }; }
+  const list = document.getElementById('rb-list'); const me = document.getElementById('rb-me'); const badge = document.getElementById('rb-badge');
+  if (!list || !me) return;
+  if (data.demo && badge) { badge.textContent = t('rank.demo'); badge.classList.remove('hidden'); }
+  if (!data.rows.length) {
+    list.innerHTML = `<div class="rb-empty">${esc(t('rank.empty'))}</div>`;
+    me.innerHTML = `<span class="rb-me-k">${esc(t('rank.you'))}</span><span class="rb-me-n">${esc(readDisplayName() || '—')}</span><span class="rb-me-v">${esc(t('rank.unranked'))}</span>`;
+    return;
+  }
+  list.innerHTML = data.rows.map((r) => `<div class="rb-row${r.rank <= 3 ? ' r' + r.rank : ''}${data.me && data.me.rank === r.rank ? ' is-me' : ''}">
+      <span class="rb-n">${r.rank}</span>
+      <span class="rb-name">${esc(r.name)}</span>
+      <span class="rb-val"><b>${Number(r.score).toLocaleString('en-US')}</b><em>${esc(t('rank.lv', { n: r.level }))}</em></span>
+    </div>`).join('');
+  if (data.me) {
+    me.innerHTML = `<span class="rb-me-k">${esc(t('rank.youRank', { n: data.me.rank }))}</span>
+      <span class="rb-me-n">${esc(readDisplayName() || data.me.name || '')}</span>
+      <span class="rb-me-v">${esc(t('rank.youScore', { score: Number(data.me.score).toLocaleString('en-US'), lv: data.me.level }))}</span>`;
+  } else {
+    me.innerHTML = `<span class="rb-me-k">${esc(t('rank.you'))}</span><span class="rb-me-v">${esc(t('rank.unranked'))}</span>`;
+  }
 }
 
 function launch(g) {
@@ -639,6 +713,7 @@ function render() {
     const demoBtn = g.demo
       ? `<button type="button" class="demo" data-demo="${esc(g.demo)}">${esc(t('demo'))}</button>`
       : '';
+    const rankBtn = `<button type="button" class="howto rank-btn" data-rank="${esc(g.id)}">${esc(t('rank.btn'))}</button>`;
     // One action row: Start/Play leftmost, then smaller 教學／示範 to its right (wraps on narrow phones).
     const el = document.createElement('article');
     el.className = `card${g.status === 'wip' ? ' wip' : ''}${g.featured ? ' featured' : ''}${g.productSplit ? ' standalone' : ''}${favOn ? ' is-fav' : ''}`; el.dataset.game = g.id;
@@ -649,7 +724,7 @@ function render() {
       <div class="name">${softBreak(g.name[L()])}</div><div class="alt">${softBreak(g.name[O])}</div>
       <div class="genre">${softBreak(g.genre?.[L()])}</div>
       ${g.stage ? `<div class="stage">${esc(t('stage'))}: ${softBreak(g.stage[L()])}</div>` : ''}
-      <div class="links links-pri">${btn}${howtoBtn}${demoBtn}</div></div>`;
+      <div class="links links-pri">${btn}${howtoBtn}${demoBtn}${rankBtn}</div></div>`;
     list.appendChild(el);
     wirePreview(el, g);
   };
@@ -673,7 +748,6 @@ function render() {
     b.onclick = (ev) => {
       ev.stopPropagation();
       unlockAudio();
-      try { hubAudio.click(); } catch {}
       pressFx(b);
       toggleFav(b.dataset.fav);
       render();
@@ -683,10 +757,18 @@ function render() {
     b.onclick = (ev) => {
       ev.stopPropagation();
       unlockAudio();
-      try { hubAudio.click(); } catch {}
       pressFx(b);
       const g = games.find((x) => x.id === b.dataset.howto);
       if (g) openHowto(g);
+    };
+  });
+  list.querySelectorAll('[data-rank]').forEach((b) => {
+    b.onclick = (ev) => {
+      ev.stopPropagation();
+      unlockAudio();
+      pressFx(b);
+      const g = games.find((x) => x.id === b.dataset.rank);
+      if (g) openBoard(g);
     };
   });
   // Demo: same shared launch transition, then navigate.
@@ -694,7 +776,6 @@ function render() {
     b.onclick = (ev) => {
       ev.stopPropagation();
       unlockAudio();
-      try { hubAudio.click(); } catch {}
       const url = b.dataset.demo;
       if (!url) return;
       if (NO_NAV) { toast(t('demo')); return; }
@@ -934,7 +1015,6 @@ wireSearch();
 $('tabbar')?.querySelectorAll('[data-tab]').forEach((b) => {
   b.addEventListener('click', () => {
     unlockAudio();
-    try { hubAudio.click(); } catch {}
     setTab(b.dataset.tab);
   });
 });

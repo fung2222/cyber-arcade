@@ -134,5 +134,16 @@ i18n.add({
   'onboard.p3b': ['贏了一局會送金幣，可以繼續玩落去。', 'Win a run and coins come back to keep you going.'],
   'onboard.p3c': ['分數會計排名：分數越高排得越前，一路追關數、追排名。', 'Your score counts on the leaderboard — the higher it is, the higher you rank. Chase levels, chase ranks.'],
   'onboard.start': ['開始玩', 'START PLAYING'],
+  // global ranking sheet (per game card → popup)
+  'rank.btn': ['排行', 'RANK'],
+  'rank.title': ['{name} · 排行榜', '{name} · RANKING'],
+  'rank.sub': ['全球前 20 · 每人最佳成績', 'TOP 20 WORLDWIDE · BEST RUN EACH'],
+  'rank.demo': ['示範資料 · 後台未接', 'DEMO DATA · BACKEND NOT CONNECTED'],
+  'rank.you': ['你', 'YOU'],
+  'rank.youRank': ['你 · 第 {n} 名', 'YOU · #{n}'],
+  'rank.youScore': ['{score} 分 · 第 {lv} 關', '{score} PTS · LV {lv}'],
+  'rank.unranked': ['你未上榜 — 去玩一局啦', 'Not on the board yet — play a run'],
+  'rank.empty': ['暫時未有排名，去做第一個。', 'No ranks yet — be the first.'],
+  'rank.lv': ['第 {n} 關', 'LV {n}'],
 });
 export { i18n };
