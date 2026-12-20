@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/hub.css?v=0.5.29">
+<link rel="stylesheet" href="css/hub.css?v=0.5.30">
 </head>
 <body>
 <header id="hub-header">
@@ -96,6 +96,40 @@
   </button>
 </nav>
 
+<!-- first-run onboarding: 1 name · 2 what to play · 3 coins & ranks (must finish the name step before playing) -->
+<div class="ob hidden" id="onboard" role="dialog" aria-modal="true" aria-labelledby="ob-title">
+  <div class="ob-card">
+    <div class="ob-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+    <section class="ob-step" data-ob="1">
+      <div class="ob-kicker" data-i18n="onboard.k1"></div>
+      <h2 class="ob-title" id="ob-title" data-i18n="onboard.t1"></h2>
+      <p class="ob-sub" data-i18n="onboard.s1"></p>
+      <input id="ob-name" class="ob-input" type="text" maxlength="12" autocomplete="nickname" spellcheck="false" enterkeyhint="next">
+      <button type="button" id="ob-next" class="ob-btn" data-i18n="onboard.next"></button>
+      <p class="ob-note" data-i18n="onboard.note1"></p>
+    </section>
+
+    <section class="ob-step hidden" data-ob="2">
+      <div class="ob-kicker" data-i18n="onboard.k2"></div>
+      <h2 class="ob-title" data-i18n="onboard.t2"></h2>
+      <p class="ob-line" data-i18n="onboard.p2a"></p>
+      <p class="ob-line" data-i18n="onboard.p2b"></p>
+      <p class="ob-line" data-i18n="onboard.p2c"></p>
+      <button type="button" id="ob-next2" class="ob-btn" data-i18n="onboard.next"></button>
+    </section>
+
+    <section class="ob-step hidden" data-ob="3">
+      <div class="ob-kicker" data-i18n="onboard.k3"></div>
+      <h2 class="ob-title" data-i18n="onboard.t3"></h2>
+      <p class="ob-line" data-i18n="onboard.p3a"></p>
+      <p class="ob-line" data-i18n="onboard.p3b"></p>
+      <p class="ob-line" data-i18n="onboard.p3c"></p>
+      <button type="button" id="ob-finish" class="ob-btn" data-i18n="onboard.start"></button>
+    </section>
+  </div>
+</div>
+
 <!-- modal shell (store / trial / stub payment) -->
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
   <div class="sheet" id="sheet"></div>
@@ -112,6 +146,6 @@
   <button data-dev="wipe" data-i18n="devWipe"></button>
   <button data-dev="reset" data-i18n="devReset"></button>
 </div>
-<script type="module" src="js/hub.js?v=0.7.6"></script>
+<script type="module" src="js/hub.js?v=0.7.7"></script>
 </body>
 </html>

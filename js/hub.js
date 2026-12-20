@@ -2,7 +2,7 @@
 import { i18n, t } from '../vendor/cyber-kit/core/i18n.js';
 import { showGameLoading } from '../vendor/cyber-kit/ui/game-loading.js?v=0.3.22';
 import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
-import './strings.js?v=0.5.13';
+import './strings.js?v=0.5.14';
 import { createEntitlements } from './entitlements.js';
 import { createCoins, TASKS, WEEK_TASKS, AD_COINS, priceOf } from './coins.js';
 
@@ -44,6 +44,38 @@ function readDisplayName() {
 }
 function writeDisplayName(name) {
   try { localStorage.setItem(NAME_KEY, String(name || '').trim().slice(0, 24)); } catch { /* */ }
+}
+
+// ---- first-run onboarding (v0.5.30): name -> what to play -> coins & ranks ----
+const ONBOARD_KEY = 'cyber.arcade.onboarded';
+function obStep(n) {
+  const el = $('onboard'); if (!el) return;
+  el.querySelectorAll('.ob-step').forEach((s) => s.classList.toggle('hidden', s.dataset.ob !== String(n)));
+  el.querySelectorAll('.ob-dots i').forEach((d, i) => d.classList.toggle('on', i === n - 1));
+}
+function showOnboard() {
+  const el = $('onboard'); if (!el) return;
+  el.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  const nm = $('ob-name');
+  if (nm) { nm.value = readDisplayName(); nm.placeholder = t('onboard.namePh'); }
+  try { i18n.apply(el); } catch { /* */ }
+  obStep(1);
+  if (nm) setTimeout(() => { try { nm.focus({ preventScroll: true }); } catch { /* */ } }, 80);
+}
+function hideOnboard(mark = true) {
+  const el = $('onboard'); if (!el) return;
+  el.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+  if (mark) { try { localStorage.setItem(ONBOARD_KEY, '1'); } catch { /* */ } }
+}
+function obNameCommit() {
+  const nm = $('ob-name');
+  const v = (nm?.value || '').trim().slice(0, 12);
+  if (!v) { toast(t('onboard.needName')); try { nm?.focus(); } catch { /* */ } return null; }
+  writeDisplayName(v);
+  if (nm) nm.value = v;
+  return v;
 }
 function readMuted() {
   try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
@@ -915,6 +947,11 @@ $('btn-save-profile')?.addEventListener('click', () => {
   if ($('profile-name')) $('profile-name').value = v;
   toast(t('settings.nameSaved'));
 });
+// first-run onboarding events
+$('ob-next')?.addEventListener('click', () => { if (obNameCommit()) obStep(2); });
+$('ob-name')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (obNameCommit()) obStep(2); } });
+$('ob-next2')?.addEventListener('click', () => obStep(3));
+$('ob-finish')?.addEventListener('click', () => { if (obNameCommit()) hideOnboard(true); });
 $('btn-lang-settings')?.addEventListener('click', () => {
   try { i18n.toggle(); } catch { /* */ }
 });
@@ -931,6 +968,10 @@ window.addEventListener('pageshow', () => {
 // ---------------------------------------------------------------- boot
 // language toggle lives in Settings only (no homepage top-right 中/英)
 i18n.onChange(() => {
+  const ob = $('onboard');
+  if (ob && !ob.classList.contains('hidden')) {
+    try { i18n.apply(ob); const nm = $('ob-name'); if (nm) nm.placeholder = t('onboard.namePh'); } catch { /* */ }
+  }
   if (activeTab === 'settings') renderSettings();
   else if (activeTab === 'profile') renderProfile();
   else render();
@@ -953,6 +994,12 @@ window.__hub = { get ent() { return ent; }, get games() { return games; }, hubVe
     } catch { /* ignore */ }
     paintCoins();
     coins.onChange(paintCoins);
+    try {
+      if (localStorage.getItem(ONBOARD_KEY) !== '1') {
+        if (readDisplayName()) localStorage.setItem(ONBOARD_KEY, '1');
+        else showOnboard();
+      }
+    } catch { showOnboard(); }
     if (params.get('dev') === '1') showDev();
   } catch (e) {
     console.warn(e); $('list').innerHTML = `<div class="err">${esc(t('fail'))} · ${esc(e.message)}</div>`;

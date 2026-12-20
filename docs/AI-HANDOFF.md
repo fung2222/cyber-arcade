@@ -80,3 +80,10 @@ Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
   - 驗證：`tests/first-run.py`（local + live 兩個都 ALL PASSED）；390×844 截圖 vision 睇過（提示卡放 15vh 高，唔遮蛇／食物）。
   - 細節：`cyber-snake/docs/HANDOFF.md` §「First-run coach + control hint + L1 ease-in」。
   - 下一隻待做：NEON STICK RUN → NEON BASTION（cyber-tower）→ XENO NIGHTMARE（cyber-ninja）。
+
+- **2026-12-20 · hub 首次開 app 三步引導（`index.html` #onboard、`js/hub.js`、`css/hub.css` v0.5.30、hub.js v0.7.7）**
+  - 步驟：① 輸入姓名（必填，最多 12 字 → 存 `cyber.arcade.displayName`）② 有什麼玩（8 款遊戲／無盡關卡／排行榜）③ 金幣・排名（投幣開局、贏局送金幣、分數排名）。
+  - 觸發：boot 後 `localStorage cyber.arcade.onboarded !== '1'` 且未有 displayName → 彈 `#onboard`；完成後寫 flag。已有名（舊用戶）自動當完成。
+  - 完成 | 空白名被拒（toast「請先輸入名字」）。
+  - 測試 `tests/onboard.py`（local 390×844，ALL PASSED）；截圖 vision 睇過（3 步都清楚、無爆格）。
+  - **下一步（Roy 2026-12-20 要求）**：全球排名頁（Top 20 + 自己名次，要靚）—— 未開始，要後端（Cloudflare Worker / Firebase 未定）。
