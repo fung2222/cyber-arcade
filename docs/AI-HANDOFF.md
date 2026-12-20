@@ -88,3 +88,4 @@ Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
   - 測試 `tests/onboard.py`（local 390×844，ALL PASSED）；截圖 vision 睇過（3 步都清楚、無爆格）。
   - **Bug 修正 v0.5.31**：`.ob { display:grid }` 排喺 `.hidden { display:none }` 後面（同特異度）→ 加 `hidden` class 都照樣顯示，Roy 報「按開始入唔到」。已加 `.ob.hidden { display:none !important }`；`tests/onboard.py` 改為量 `getComputedStyle(...).display`（唔再只查 class）。**教訓：新 overlay 要檢查 `display` 生效值，唔好只係 class。**
   - **下一步（Roy 2026-12-20 要求）**：全球排名頁（Top 20 + 自己名次，要靚）—— 未開始，要後端（Cloudflare Worker / Firebase 未定）。
+- **2026-12-20 · 瀏覽頁平鋪（v0.5.32 / hub.js 0.7.8）** — 依 Roy：刪走「精選」「全部遊戲」兩個 shelf 小標題，精選排先、其餘跟目錄次序，一個平鋪格；精選角標保留喺卡內（`.state.featured`）。`#hub-header` padding 上下都 26px、`main` 頂 padding 改 0 → 大標題上下留白一致（量過 cardTop == hdrBot）。守門：`tests/hub-grid.py` 加「冇 `.shelf-h`」。

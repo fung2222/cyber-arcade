@@ -82,6 +82,7 @@ def main():
             for i, h in enumerate(data["heads"]):
                 check(abs(h["w"] - data["innerW"]) <= 2,
                       f"shelf 標題 {i} 橫跨全行（{h['w']:.0f}px vs 內容 {data['innerW']:.0f}px）")
+            check(len(data["heads"]) == 0, "browse 用平鋪格：冇「精選／全部遊戲」小標題（Roy 2026-12-20）")
 
             widths = sorted({c["w"] for c in data["cards"]})
             check(len(widths) == 1, f"所有卡同一闊度（{widths}）")

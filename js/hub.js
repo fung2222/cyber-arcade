@@ -658,11 +658,12 @@ function render() {
     setupTouchCenterPreview(list);
     return;
   }
+  // Browse tab: one flat grid — no shelf headings (Roy 2026-12-20). Featured games stay first and keep
+  // their in-card 精選 badge; the rest follow in catalog order.
   if (activeTab === 'browse') {
     const feat = visible.filter((g) => g.featured);
     const rest = visible.filter((g) => !g.featured);
-    if (feat.length) { list.appendChild(shelfHead(t('shelf.featured'))); feat.forEach(renderCard); }
-    if (rest.length) { list.appendChild(shelfHead(t('shelf.all'))); rest.forEach(renderCard); }
+    [...feat, ...rest].forEach(renderCard);
   } else {
     visible.forEach(renderCard);
   }
