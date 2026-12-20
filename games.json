@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-12-20",
   "series": "電玩次元 GAME DIMENSION",
   "games": [
     {
@@ -394,45 +394,6 @@
         "zh": "• 你是一部脫離實驗室的飛碟\n• 虛擬搖桿移動；武器自動攻擊\n• 拾取 X 經驗、H 修復、武器升級方塊\n• 完成 HUD 合約擊殺目標以獲取分數\n• 存活越久，來襲單位越多",
         "en": "• You are a lab UFO on the run\n• Move with the virtual stick; guns fire on their own\n• Pick up X XP, H repair, and weapon upgrade cubes\n• Finish HUD contract kill goals for score\n• Longer runs draw more hunters"
       }
-    },
-    {
-      "id": "neon-stick-duel",
-      "name": {
-        "zh": "機甲雷台",
-        "en": "MECH THUNDER ARENA"
-      },
-      "genre": {
-        "zh": "3D 機甲格鬥：機甲劍士／魔法師／拳師／刺客（十連戰 + 無盡塔）",
-        "en": "3D mech fighter: Mech Sword / Mage / Brawler / Assassin (10-fight ladder + endless tower)"
-      },
-      "repo": "https://github.com/fung2222/neon-stick-duel",
-      "url": "https://fung2222.github.io/neon-stick-duel/?v=0.5.5",
-      "demo": "https://fung2222.github.io/neon-stick-duel/?demo=1",
-      "thumb": "assets/thumbs/neon-stick-duel.webp",
-      "thumbAlt": {
-        "zh": "機甲雷台遊戲畫面：炭黑青能機甲劍士在霓虹大賽舞台近身對打",
-        "en": "MECH THUNDER ARENA gameplay: charcoal+cyan mech sword fighters dueling on a neon tournament stage"
-      },
-      "status": "done",
-      "version": "0.5.5",
-      "stage": {
-        "zh": "獨立格鬥產品路線（2026-10-25 split）：網頁原型機甲劍士 bitmap + 動作測試 · 見 docs/PRODUCT-SPLIT.md · 未包裝 Android",
-        "en": "Standalone fighter track (2026-10-25 split): web prototype bitmap mech sword + Action Test · see docs/PRODUCT-SPLIT.md · not packaged for Android"
-      },
-      "kit": "v0.2.1",
-      "play": "not-submitted",
-      "i18n": true,
-      "endless": true,
-      "preview": "assets/previews/neon-stick-duel.webm",
-      "productSplit": "Standalone Google Play fighter (SF/KOF-style); NOT hub casual. See docs/PRODUCT-SPLIT.md + neon-stick-duel/docs/PRODUCT-SPLIT.md",
-      "tags": [
-        "fighter",
-        "action"
-      ],
-      "howto": {
-        "zh": "• 選擇職業：劍士／魔法師／拳師／刺客\n• 左搖桿走位；右側按鍵攻擊連段、技能、跳躍、防禦\n• 連續攻擊可打出 3–4 下；儲滿能量釋放必殺\n• 防禦＋方向＝閃避；空中可二段跳\n• 階梯十戰或無盡塔向上挑戰",
-        "en": "• Pick Swordsman, Mage, Brawler, or Assassin\n• Left stick moves; right cluster: attack string, skills, jump, guard\n• Mash attack for 3–4 hits; fill the meter for Ult\n• Guard + direction = dodge; double-jump in air\n• Climb the 10-fight ladder or Endless Tower"
-      }
     }
   ],
   "retired": [
@@ -451,6 +412,10 @@
     {
       "id": "rps-battle / tictactoe / reaction modal",
       "reason": "merged into cyber-mini-pack (avoid thin duplicate apps)"
+    },
+    {
+      "id": "neon-stick-duel",
+      "reason": "2026-12-20: standalone landscape fighter (PRODUCT-SPLIT 2026-10-25) — wrong fit for the portrait casual hub; pulled from catalog before Play launch. Repo kept at github.com/fung2222/neon-stick-duel for a standalone fighting-game release."
     }
   ],
   "tiers": {
