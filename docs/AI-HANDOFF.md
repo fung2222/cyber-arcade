@@ -86,4 +86,5 @@ Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
   - 觸發：boot 後 `localStorage cyber.arcade.onboarded !== '1'` 且未有 displayName → 彈 `#onboard`；完成後寫 flag。已有名（舊用戶）自動當完成。
   - 完成 | 空白名被拒（toast「請先輸入名字」）。
   - 測試 `tests/onboard.py`（local 390×844，ALL PASSED）；截圖 vision 睇過（3 步都清楚、無爆格）。
+  - **Bug 修正 v0.5.31**：`.ob { display:grid }` 排喺 `.hidden { display:none }` 後面（同特異度）→ 加 `hidden` class 都照樣顯示，Roy 報「按開始入唔到」。已加 `.ob.hidden { display:none !important }`；`tests/onboard.py` 改為量 `getComputedStyle(...).display`（唔再只查 class）。**教訓：新 overlay 要檢查 `display` 生效值，唔好只係 class。**
   - **下一步（Roy 2026-12-20 要求）**：全球排名頁（Top 20 + 自己名次，要靚）—— 未開始，要後端（Cloudflare Worker / Firebase 未定）。

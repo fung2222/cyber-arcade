@@ -36,13 +36,13 @@ with sync_playwright() as p:
     st = lambda: pg.evaluate("""() => {
       const ob = document.getElementById('onboard');
       const steps = [...ob.querySelectorAll('.ob-step')].filter(s => !s.classList.contains('hidden')).map(s => s.dataset.ob);
-      return { open: !ob.classList.contains('hidden'), steps,
+      return { open: !ob.classList.contains('hidden'), disp: getComputedStyle(ob).display, steps,
                title: (ob.querySelector('.ob-step:not(.hidden) .ob-title') || {}).textContent || '',
                text: (ob.querySelector('.ob-step:not(.hidden)') || {}).innerText || '' };
     }""")
     s1 = st()
     print('fresh:', s1['open'], s1['steps'], repr(s1['title']))
-    check(s1['open'] and s1['steps'] == ['1'], 'fresh device shows step 1 (name)')
+    check(s1['open'] and s1['disp'] != 'none' and s1['steps'] == ['1'], 'fresh device shows step 1 (name) — visible (computed display)')
     check('你叫什麼名字' in s1['title'], 'step 1 title is translated')
     if SHOTS: pg.screenshot(path=f'{SHOTS}/20-onboard-1.png', timeout=120000)
 
@@ -68,16 +68,16 @@ with sync_playwright() as p:
     if SHOTS: pg.screenshot(path=f'{SHOTS}/22-onboard-3.png', timeout=120000)
 
     pg.click('#ob-finish'); pg.wait_for_timeout(400)
-    done = pg.evaluate("""() => ({open: !document.getElementById('onboard').classList.contains('hidden'),
+    done = pg.evaluate("""() => ({open: !document.getElementById('onboard').classList.contains('hidden'), disp: getComputedStyle(document.getElementById('onboard')).display,
       flag: localStorage.getItem('cyber.arcade.onboarded'), name: localStorage.getItem('cyber.arcade.displayName')})""")
     print('after finish:', done)
-    check(not done['open'] and done['flag'] == '1' and done['name'] == '阿明', 'finish hides the overlay and stores name + flag')
+    check(not done['open'] and done['disp'] == 'none' and done['flag'] == '1' and done['name'] == '阿明', 'finish hides the overlay (computed display:none) and stores name + flag')
 
     pg.reload(wait_until='domcontentloaded')
     pg.wait_for_selector('.card', timeout=60000)
     pg.wait_for_timeout(500)
     s4 = st()
-    check(not s4['open'], 'reload: onboarding does not come back')
+    check(not s4['open'] and s4['disp'] == 'none', 'reload: onboarding does not come back (computed display:none)')
     check(len(errs) == 0, f'zero console errors {errs[:3]}')
     c.close(); b.close()
 

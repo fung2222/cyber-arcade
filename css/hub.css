@@ -857,6 +857,8 @@ h1::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(92
 .ob { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 20px;
   background: radial-gradient(ellipse at center, rgba(5,1,15,.86) 0%, rgba(5,1,15,.96) 70%);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+/* .ob sets display:grid later in the file than .hidden, so the hidden class needs its own rule (Roy hit this: 開始玩 did nothing) */
+.ob.hidden { display: none !important; }
 .ob-card { width: 100%; max-width: 460px; max-height: 92vh; overflow: auto; padding: 26px 22px 22px; text-align: center;
   background: linear-gradient(170deg, #160a36, #07021a);
   border: 1px solid var(--c1);
