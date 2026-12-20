@@ -1,4 +1,4 @@
-> **2026-12-14 最新狀態：** 架構已完成，等 Roy 逐隻遊戲審核。交接與下一步計劃見 [`HANDOVER-2026-12-14.md`](HANDOVER-2026-12-14.md)。
+> **2026-12-20 最新狀態：** 11 隻遊戲全部喺 catalog；機甲雷台 repo 已按 Roy 指示刪除（見 retired 陣列）。**AI 交接唯一入口：[`AI-HANDOFF.md`](AI-HANDOFF.md)**（舊波次記錄：`HANDOVER-2026-12-14.md`、`HANDOFF-2026-12-20.md`）。
 
 > **2026-10-25 product split:** hub = casual mini-games only; **機甲雷台** (`neon-stick-duel`) = standalone Play fighter. See [`PRODUCT-SPLIT.md`](PRODUCT-SPLIT.md).
 

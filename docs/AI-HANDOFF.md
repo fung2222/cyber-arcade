@@ -1,0 +1,72 @@
+# 電玩次元 Game Dimension — AI 交接（唯一入口）
+
+> **任何 AI 接手：先讀呢份文件，再按需要讀下面「延伸文件」同各遊戲 repo 嘅 `docs/HANDOFF.md`。**
+> 最後更新：2026-12-20（維護輪 + 機甲雷台刪除後）。Owner：fung2222（Roy）。
+
+## 0. 一句講晒
+
+Cyberpunk 迷你遊戲合集，目標 Google Play：一個 hub app 裝住 11 隻 web 遊戲。
+GitHub `fung2222` account，全部 GitHub Pages 部署，hub 喺 `fung2222.github.io/cyber-arcade/`。
+
+## 1. 倉庫地圖
+
+| Repo | 角色 |
+|---|---|
+| `fung2222/cyber-arcade` | **hub**：games.json 目錄（`games`/`retired`/`tiers`/`productSplit`）、商店、每日任務、金幣、zh-HK/EN |
+| `fung2222/cyber-kit` | **canonical 共用引擎**（Three.js r169 ES modules，no build step）。各遊戲 `vendor/cyber-kit` 係同步副本 — **改 kit 必須先改 cyber-kit 再 sync**，否則下次 sync 覆蓋 |
+| 11 個遊戲 repo | cyber-snake · data-fuse · corrupt-pet · neon-recall · cyber-mini-pack · neon-stick-run · cyber-ninja（XENO NIGHTMARE）· cyber-board · cyber-tower（NEON BASTION）· neon-sort · neon-swarm（ROGUE UFO） |
+
+## 2. 重要事實（唔好問 Roy，唔好「修正」）
+
+- **機甲雷台 `neon-stick-duel` 已喺 2026-12-20 由 Roy 下令完全刪除**（hub catalog 移入 `retired` 陣列 + GitHub repo 刪埋）。原因：landscape 雙手格鬥遊戲唔適合直度休閒 hub（方向早喺 `docs/PRODUCT-SPLIT.md` 2026-10-25 已定）。將來想重做格鬥遊戲由 cyber-kit 重新起步。
+- **品牌**：UI 顯示「電玩次元 / GAME DIMENSION」，但 repo 名、Pages 路徑 `/cyber-arcade/`、`cyber-kit` 套件名**維持原狀唔好改**（會斷 deep link / PWA scope / 遊戲返回 hub 路徑）。
+- **統一 art bible**：香港霓虹夜景（九龍）、粉紅 `#ff2bd6` ＋青 `#00e5ff`、像素字、暗紫黑底、Orbitron ＋繁中標題。每隻遊戲标配：endless 模式、BEST 紀錄（localStorage）、mute、`?demo=1`、Android back、zh-HK 優先 + EN 細階、直度單手操控、開局 3 秒內有操控提示。
+
+## 3. 鐵律（Roy 定嘅）
+
+1. **冇 Roy 明確授權：唔好 push、唔好 force push、唔好刪 repo。**
+2. **永遠唔好儲存 GitHub token**：push 用臨時 GIT_ASKPASS，用完即刪；每次用完提醒 Roy 去 GitHub 刪走個 token。Classic PAT 要 `repo` scope（刪 repo 要加 `delete_repo`）。
+3. **每次改 CSS/JS 推大 index.html `?v=` cache-bust**（如 `game.css?v=0.9.206` → `0.9.207`），唔係玩家舊 cache 食舊檔。
+4. 未喺 live 網站驗證之前，唔好宣稱已部署。
+
+## 4. 2026-12-20 維護輪已完成（全部已 push + live 驗證，唔好重做）
+
+- **kit `input/view.js` tap guard**：`this.h.tap` 冇守衛 → 只註冊 swipe handler 嘅遊戲（data-fuse、neon-recall、mini-pack）每次 tap 即炸 `this.h.tap is not a function`。Canonical（cyber-kit）+ 7 個 vendored 副本已修。
+- **TAGLINE-CLAMP-001**（7 repos game.css）：kit `.menu-brand .tagline` 用 `-webkit-box` + `-webkit-line-clamp:3`，`<br>` 之後嘅長句會變成單條過闊 flex item（居中後兩邊裁切、見到「…」）。各 repo 已覆寫 `display:block; -webkit-line-clamp:unset; overflow:visible`。要根治需改 cyber-kit `ui/hud.css`。
+- neon-swarm css v0.9.206/207：menu kicker 同頂部掣列重疊（`--menu-brand-top` 統一加 84px）。
+- cyber-ninja css v3.3/3.4：hangar header 直度電話改 title/subtitle 兩行排（之前「3 airfram…」截斷）。
+- cyber-tower css/js v1.1.1：hero tagline 溢出 + EN copy 縮短。
+- neon-sort main.js v0.2.1：**MENU-ATTRACT-001** — menu 後面有 live demo board 自動行＋環迴鏡頭（取代黑洞）。
+- cyber-mini-pack css v0.3.16b：menu 內容垂直置中（kit `.menu-cta` 有 `margin:auto 0 0`，要一併清零）。
+- corrupt-pet css v0.1.4b：pet 放大（80vw/380px、54vh）。
+- 每個 repo `docs/HANDOFF.md` 有維護記錄；本文件係總入口。
+
+## 5. 測試環境（沙盒專用知識）
+
+- **git 工作盡量喺 /tmp 做**：/mnt/agents 係 FUSE portal mount，會搞壞 git 細檔案操作（index.lock 寫入錯誤、sparse checkout 詭異行為）。commit 喺 portal 勉強做到，但大操作要用 tar/bundle 搬去 /tmp。
+- 本地 serve：`python3 -m http.server`，Playwright 用 Pixel 7 viewport（390×844）。
+- **WebGL 喺 headless Chromium 開唔到**：要 `xvfb-run`（headed under Xvfb）+ flag `--enable-unsafe-swiftshader --no-sandbox`。直接 headless 會全部 WebGL 遊戲報「browser does not support WebGL」。
+- Push 去 GitHub 網絡間歇截斷 → 每個 repo 重試最多 5 次；push 完用 `git ls-remote` 對 SHA 驗證（管道尾 exit code 會呃人，一定要檢查 push 本身 exit code）。
+
+## 6. Google Play 上架待辦（而家嘅工作，優先次序）
+
+1. **Android 打包**：全部遊戲 games.json stage 都寫「not packaged for Android」。決定 TWA（推薦，似 hk-mbti 做法 `com.fung2222.hkmbti`）定 WebView 殼；每隻加 loading screen + offline cache（service worker）。
+2. **Play Billing**：Silver/Gold 一次性解鎖（HK$18 / HK$28）而家 web 係 simulated purchases，上 Play 必須轉 Play Billing（數位商品政策）。Restore purchases 邏輯 hub 已有，保留。
+3. **廣告**：rewarded ads（任務頁「WATCH AD +8」）接入真 SDK + Play Console 聲明。
+4. **Launch checklist**：除 `noindex`（而家 meta 有，係刻意留到 launch）；privacy.html 已有（審批必需）；IARC 內容分級問卷。
+5. **首發陣容**：CYBER SNAKE / NEON STICK RUN / NEON BASTION / XENO NIGHTMARE 最 ready；BOARD、SORT 次之；CORRUPT.PET MVP。
+6. 每隻遊戲做一次「新手 5 分鐘體驗」測試（難度曲線、操控提示、首局體驗）。
+
+## 7. 延伸文件
+
+- `docs/HANDOFF-2026-12-20.md` — 維護輪詳細記錄（含 kit 陷阱、cache-bust 規矩）
+- `docs/PRODUCT-SPLIT.md` — 2026-10-25 產品分裂決定（hub = 休閒；格鬥 = standalone，已刪）
+- `docs/ARCADE-HANDOFF.md` — hub 商業化/視覺波次記錄（2026-10-15）
+- `docs/HANDOVER-2026-12-14.md` — 經濟系統/任務波次記錄（部分已被本文件取代）
+- `docs/MONETIZATION.md` · `docs/ECONOMY-2026-12.md` · `docs/GAME-ARCHITECTURE-2026-12.md`
+- 各遊戲 repo `docs/HANDOFF.md` — 該遊戲嘅波次記錄（改邊隻讀邊份）
+
+## 8. 交接紀律
+
+做完任何嘢：更新該 repo `docs/HANDOFF.md`（日期 + 改咗乜 + 點驗證）+ 更新本文件第 4/6 節狀態。
+Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
