@@ -70,3 +70,13 @@ GitHub `fung2222` account，全部 GitHub Pages 部署，hub 喺 `fung2222.githu
 
 做完任何嘢：更新該 repo `docs/HANDOFF.md`（日期 + 改咗乜 + 點驗證）+ 更新本文件第 4/6 節狀態。
 Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
+
+## 9. 進度記錄（2026-12-20 起）
+
+- **2026-12-20 · CYBER SNAKE 新手 5 分鐘（已 live，commit `80914da`，v0.3.22）**
+  - 問題：開始畫面冇操控提示；開局蛇即刻行，15 格 × 0.155 秒 = 2.3 秒就撞牆，新玩家未反應就 GAME OVER。
+  - 改動：第一次玩（`localStorage cyberSnake.coach` 未有）→ `#coach` 提示卡（四方向箭咀＋「滑動轉向」＋「撳住「衝刺」加速」），`coach = true` 時 frame loop 唔 call `game.update`，直到第一個方向輸入／BOOST 才開始行並記 flag；`.snake-hint` 開始畫面提示行（touch = `touchHint`／desktop = `keysMove`）；`speedFor(1) = 0.17`、Level 2 起舊曲線（0.155 起）+1 關。
+  - 陷阱：class 唔可以叫 `.controls-hint` / `.touch-hint` / `.keys-hint` —— cyber-kit `ui/hud.css` 用 `!important` 強制隱藏 `.menu-home .menu-meta` 底下嘅嗰啲 class。
+  - 驗證：`tests/first-run.py`（local + live 兩個都 ALL PASSED）；390×844 截圖 vision 睇過（提示卡放 15vh 高，唔遮蛇／食物）。
+  - 細節：`cyber-snake/docs/HANDOFF.md` §「First-run coach + control hint + L1 ease-in」。
+  - 下一隻待做：NEON STICK RUN → NEON BASTION（cyber-tower）→ XENO NIGHTMARE（cyber-ninja）。
