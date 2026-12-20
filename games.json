@@ -415,7 +415,7 @@
     },
     {
       "id": "neon-stick-duel",
-      "reason": "2026-12-20: standalone landscape fighter (PRODUCT-SPLIT 2026-10-25) — wrong fit for the portrait casual hub; pulled from catalog before Play launch. Repo kept at github.com/fung2222/neon-stick-duel for a standalone fighting-game release."
+      "reason": "2026-12-20: standalone landscape fighter (PRODUCT-SPLIT 2026-10-25) — wrong fit for the portrait casual hub pre-Play-launch. Repo deleted at Roy's request; any future fighter reboot starts from cyber-kit + the PRODUCT-SPLIT doc in this hub."
     }
   ],
   "tiers": {
