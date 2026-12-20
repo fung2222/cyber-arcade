@@ -4,6 +4,15 @@
 //   GET {RANK_API}/board?game=<id>&limit=20  ->  { rows:[{rank,name,score,level}], me:{rank,name,score,level}|null }
 export const RANK_API = ''; // e.g. 'https://cyber-arcade-rank.<acct>.workers.dev'
 
+/** Random device id (localStorage) — anonymous, no login. Needed for the "your rank" row. */
+export function deviceUid() {
+  try {
+    let u = localStorage.getItem('cyber.arcade.uid');
+    if (!u || u.length < 8) { u = 'u' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('cyber.arcade.uid', u); }
+    return u;
+  } catch { return ''; }
+}
+
 const DEMO_NAMES = [
   'KowloonKid', 'NeonFox', '零號機', 'Violet88', 'PixelRain', '阿Ken', 'GhostWok', '夜行者',
   'Ming_2087', 'CyanTiger', '豆腐花', 'TurboSheep', '阿詩', 'LaserPug', 'ZeroCool', '小巴司機',
@@ -39,7 +48,7 @@ function demoBoard(gameId, limit = 20) {
 export async function fetchBoard(gameId, limit = 20) {
   if (RANK_API) {
     try {
-      const r = await fetch(`${RANK_API}/board?game=${encodeURIComponent(gameId)}&limit=${limit}`, { cache: 'no-store' });
+      const r = await fetch(`${RANK_API}/board?game=${encodeURIComponent(gameId)}&limit=${limit}&uid=${encodeURIComponent(deviceUid())}`, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json();
       return { demo: false, rows: Array.isArray(j.rows) ? j.rows : [], me: j.me || null };
@@ -58,7 +67,7 @@ export async function submitScore(gameId, { score, level }) {
   try {
     const r = await fetch(`${RANK_API}/score`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ game: gameId, score: Math.round(score) || 0, level: Math.max(0, Math.round(level) || 0) }),
+      body: JSON.stringify({ game: gameId, uid: deviceUid(), name: (localStorage.getItem('cyber.arcade.displayName') || '').slice(0, 16) || 'PLAYER', score: Math.round(score) || 0, level: Math.max(0, Math.round(level) || 0) }),
     });
     return await r.json();
   } catch (e) { console.warn('[ranking] submit failed', e); return { ok: false }; }

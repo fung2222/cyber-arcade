@@ -5,7 +5,7 @@ import { SynthAudio, MUSIC } from '../vendor/cyber-kit/audio/synth.js';
 import './strings.js?v=0.5.15';
 import { createEntitlements } from './entitlements.js';
 import { createCoins, TASKS, WEEK_TASKS, AD_COINS, priceOf } from './coins.js';
-import { fetchBoard } from './ranking.js?v=1';
+import { fetchBoard } from './ranking.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
