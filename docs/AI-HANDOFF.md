@@ -96,3 +96,8 @@ Roy 話過：「一邊改一邊整理交接，我隨時畀第二個 AI 做。」
   - **BGM**：`HUB_BGM` preset（bpm 126、four-on-the-floor、eighths bass、arp）由第一個手勢起一直播；`hubBgmOn` 令卡 dwell 唔再 stop/換 preset（除非該遊戲有 bgm 檔）。
   - 測試 `tests/rank.py`（ALL PASSED，local）；截圖 `40-rank.png` vision 睇過。
   - **未接**：Cloudflare Worker（等 Roy Windows Hermes 開機 → token）；遊戲完局報分（submitScore）；贏局回幣。
+- **2026-12-21 · 新遊戲：金環戰機（黑金版）gold-ring v0.1.0**
+  - 新 repo `fung2222/gold-ring`（canvas 2D、零依賴）：拖曳移動＋自動開火、殺敵儲氣、右下「衝擊波」清屏（白閃＋震動＋hitstop＋慢動作）、每 5 波 Boss、3 血、BEST 分數。
+  - 風格：K11 黑金銅（`design-library/atrium-k11.md`）——**唯一唔跟霓虹粉青嘅遊戲**（Roy：「同名後面括弧黑金版」）。
+  - `games.json` 加 entry（featured、tags arcade/action/shooter、thumb `assets/thumbs/gold-ring.webp` 640×360）；`tests/smoke.py` ALL PASSED。
+  - **未接**：完局報分去排行榜（`submitScore('gold-ring', {score, level: wave})`）、BGM。

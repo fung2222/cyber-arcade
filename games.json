@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "series": "電玩次元 GAME DIMENSION",
   "games": [
     {
@@ -393,6 +393,40 @@
       "howto": {
         "zh": "• 你是一部脫離實驗室的飛碟\n• 虛擬搖桿移動；武器自動攻擊\n• 拾取 X 經驗、H 修復、武器升級方塊\n• 完成 HUD 合約擊殺目標以獲取分數\n• 存活越久，來襲單位越多",
         "en": "• You are a lab UFO on the run\n• Move with the virtual stick; guns fire on their own\n• Pick up X XP, H repair, and weapon upgrade cubes\n• Finish HUD contract kill goals for score\n• Longer runs draw more hunters"
+      }
+    },
+    {
+      "id": "gold-ring",
+      "name": {
+        "zh": "金環戰機（黑金版）",
+        "en": "GOLD RING (BLACK GOLD)"
+      },
+      "genre": {
+        "zh": "直向射擊",
+        "en": "Vertical shooter"
+      },
+      "repo": "https://github.com/fung2222/gold-ring",
+      "url": "https://fung2222.github.io/gold-ring/",
+      "thumb": "assets/thumbs/gold-ring.webp",
+      "thumbAlt": {
+        "zh": "金環戰機畫面：黑金線條戰機穿過同心圓軌道，對抗菱形敵機",
+        "en": "GOLD RING gameplay: a black-and-gold line-art ship crossing concentric orbit rings toward diamond enemies"
+      },
+      "status": "done",
+      "version": "0.1.0",
+      "kit": "none (canvas 2D)",
+      "play": "not-submitted",
+      "i18n": false,
+      "endless": true,
+      "featured": true,
+      "tags": [
+        "arcade",
+        "action",
+        "shooter"
+      ],
+      "howto": {
+        "zh": "• 拖動畫面移動，自動開火\n• 殺敵儲氣；儲滿後撳右下「衝擊波」或 Space 一鍵清屏\n• 每 5 波有 Boss（菱形核心）\n• 3 點血，中彈後短暫無敵\n• 每局完會記 BEST 分數",
+        "en": "• Drag to move; auto-fire\n• Kills charge the shockwave — tap it (or Space) to clear the screen\n• A boss every 5 waves\n• 3 HP with brief invulnerability after a hit\n• BEST score is saved each run"
       }
     }
   ],
