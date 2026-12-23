@@ -75,6 +75,8 @@ Trial 計數存喺本地（`cyber.arcade.trial`）；清 App 資料或者改系�
 
 - **免費玩家 Free:** 插頁廣告**只**喺自然停頓位（完局、結果畫面、玩家撳「下一關／再玩」之後），永遠唔會喺開 App、離開、關卡開始或者遊戲中途出現；沿用 cyber-kit `createAds` 嘅冷卻（≥ 3–4 分鐘、每 3 個停頓位一次、開 App 寬限期）· interstitials only at natural breaks, never at launch / exit / level start / mid-action, with cyber-kit `createAds` caps.
 - **獎勵廣告 Rewarded:** 所有級別都係**自選**（復活、復原、提示），一定有「唔使喇」，只喺 reward callback 先俾獎勵 · opt-in on every tier, always with a "no thanks".
+- **復活 Revive（Roy 2026-12-23 拍板）**：每局 **1 次**；死亡結算畫面自選「看廣告復活（今局 1 次）」＋同樣清楚嘅「唔睇，直接結算」；復活後 1–2 秒無敵；第 2 次死亡唔再 offer。其他自選 reward：結算雙倍金幣、每日免費抽 1 次。**Banner：唔放**（遊戲畫面同大廳都唔放，Roy 2026-12-23）。
+- **插頁位置**：只喺完局後玩家自己撳「再玩」之後出；**唔好喺死亡即刻出**（會同復活廣告打架）；第一局／頭幾局唔出。
 - **付費玩家 Paid (Silver / Gold):** 冇強制／插頁廣告；亦唔放 banner · no forced/interstitial ads (and no banners).
 - 試玩局都係免費玩家，所以會照常有自然停頓位插頁廣告 · trial runs belong to Free players, so normal natural-break interstitials apply.
 - 實作 Implementation: `ent.adsEnabled()` → `true` only on Free; `ent.rewardedAdsEnabled()` → always `true`. Games get `ads=0|1` in the launch URL and `cyber.entitlement.tier` in localStorage. **跟進 Follow-up (cyber-kit):** `createAds.showInterstitial()` should no-op when `?ads=0` or `cyber.entitlement.tier !== 'free'` (next kit tag).
