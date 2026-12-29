@@ -48,7 +48,7 @@ Edit `tier` in [`games.json`](../games.json) to change it — the hub, store lis
 | 級別 Tier | 遊戲 Games | 理由 Why |
 |---|---|---|
 | 免費 Free | 賽博蛇 CYBER SNAKE · 霓虹記憶 NEON RECALL · 賽博小遊戲合集 CYBER MINI PACK · 數據熔合 DATA FUSE | 貪食蛇、記憶配對、包剪揼／過三關、2048 類喺 Play 上面都有大量免費版 → 免費，做引流同廣告收入 · snake, memory match, RPS/tic-tac-toe and 2048-likes all have many free equivalents → Free funnel + ad revenue |
-| 銀級 Silver | 霓虹火柴人 NEON STICK DUEL (`neon-stick-duel`) · 霓虹火柴人酷跑 NEON STICK RUN (`neon-stick-run`) | 中型、有自己特色嘅完整遊戲 + 無盡模式：四職業 3D 火柴人格鬥（十連戰 + 無盡塔）；單手 3D 天台酷跑（12 關 + 無盡）· mid-size distinctive games with endless modes: a four-class 3D stick fighter (10-fight ladder + endless tower); one-thumb 3D rooftop parkour (12 stages + endless) |
+| 銀級 Silver | 霓虹火柴人酷跑 NEON STICK RUN (`neon-stick-run`) | 中型、有自己特色嘅完整遊戲 + 無盡模式：四職業 3D 火柴人格鬥（十連戰 + 無盡塔）；單手 3D 天台酷跑（12 關 + 無盡）· mid-size distinctive games with endless modes: a four-class 3D stick fighter (10-fight ladder + endless tower); one-thumb 3D rooftop parkour (12 stages + endless) |
 | 金級 Gold | 賽博棋門 CYBER BOARD · 異域凶間 XENO NIGHTMARE · 霓虹堡壘 NEON BASTION（cyber-tower，塔防 tower defense） | 最大型：棋門係 4 合 1 + AI + 無盡塔；戰機射擊係有巨獸戰嘅完整射擊；堡壘有 8 張地圖、5 種塔 × 3 級、無盡模式 · largest: 4-in-1 board games, a full boss shooter, and an 8-map tower defense with endless mode |
 
 已決定 Decided: DATA FUSE 由銀級改為免費（2048 類）· DATA FUSE moved Silver → Free under the rule above.

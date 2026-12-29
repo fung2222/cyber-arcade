@@ -1,7 +1,7 @@
 # 電玩次元 Game Dimension — AI 交接（唯一入口）
 
 > **任何 AI 接手：先讀呢份文件，再按需要讀下面「延伸文件」同各遊戲 repo 嘅 `docs/HANDOFF.md`。**
-> 最後更新：2026-12-20（維護輪 + 機甲雷台刪除後）。Owner：fung2222（Roy）。
+> 最後更新：2026-12-20（維護輪）。Owner：fung2222（Roy）。
 
 ## 0. 一句講晒
 
@@ -18,7 +18,7 @@ GitHub `fung2222` account，全部 GitHub Pages 部署，hub 喺 `fung2222.githu
 
 ## 2. 重要事實（唔好問 Roy，唔好「修正」）
 
-- **機甲雷台 `neon-stick-duel` 已喺 2026-12-20 由 Roy 下令完全刪除**（hub catalog 移入 `retired` 陣列 + GitHub repo 刪埋）。原因：landscape 雙手格鬥遊戲唔適合直度休閒 hub（方向早喺 `docs/PRODUCT-SPLIT.md` 2026-10-25 已定）。將來想重做格鬥遊戲由 cyber-kit 重新起步。
+- **機甲雷台（舊格鬥作）已完全刪除**（2026-12-20 刪 repo；2026-12-29 刪本地檔案同所有引用）。原因：landscape 雙手格鬥遊戲唔適合直度休閒 hub（方向早喺 `docs/PRODUCT-SPLIT.md` 2026-10-25 已定）。將來想重做格鬥遊戲由 cyber-kit 重新起步。
 - **品牌**：UI 顯示「電玩次元 / GAME DIMENSION」，但 repo 名、Pages 路徑 `/cyber-arcade/`、`cyber-kit` 套件名**維持原狀唔好改**（會斷 deep link / PWA scope / 遊戲返回 hub 路徑）。
 - **統一 art bible**：香港霓虹夜景（九龍）、粉紅 `#ff2bd6` ＋青 `#00e5ff`、像素字、暗紫黑底、Orbitron ＋繁中標題。每隻遊戲标配：endless 模式、BEST 紀錄（localStorage）、mute、`?demo=1`、Android back、zh-HK 優先 + EN 細階、直度單手操控、開局 3 秒內有操控提示。
 

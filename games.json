@@ -433,11 +433,11 @@
   "retired": [
     {
       "id": "ai-fighter",
-      "reason": "SONO orphan stub that crashed on first frame and used a trademarked character name; superseded by neon-stick-duel"
+      "reason": "SONO orphan stub that crashed on first frame and used a trademarked character name"
     },
     {
       "id": "stickman-fighter-v1",
-      "reason": "duplicate of Stickman Fighter; superseded by neon-stick-duel"
+      "reason": "duplicate of Stickman Fighter"
     },
     {
       "id": "snake",
@@ -446,10 +446,6 @@
     {
       "id": "rps-battle / tictactoe / reaction modal",
       "reason": "merged into cyber-mini-pack (avoid thin duplicate apps)"
-    },
-    {
-      "id": "neon-stick-duel",
-      "reason": "2026-12-20: standalone landscape fighter (PRODUCT-SPLIT 2026-10-25) — wrong fit for the portrait casual hub pre-Play-launch. Repo deleted at Roy's request; any future fighter reboot starts from cyber-kit + the PRODUCT-SPLIT doc in this hub."
     }
   ],
   "tiers": {
@@ -467,6 +463,5 @@
       "upgradeProduct": "tier_gold_upgrade",
       "upgradePrice": "HK$10"
     }
-  },
-  "productSplit": "2026-10-25: 機甲雷台 (neon-stick-duel) = standalone Play fighter — see docs/PRODUCT-SPLIT.md; hub = casual mini-games only (free + Silver HK$18 / Gold HK$28)."
+  }
 }

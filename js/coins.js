@@ -16,7 +16,7 @@ export const AD_COINS = 8;
 export const AD_DAILY_CAP = 3;
 
 export const PRICES = {
-  'cyber-ninja': 5, 'neon-stick-duel': 5,
+  'cyber-ninja': 5,
   'cyber-board': 3, 'cyber-tower': 3, 'cyber-mini-pack': 3,
   'cyber-snake': 2, 'neon-stick-run': 2, 'neon-recall': 2,
   'data-fuse': 1, 'neon-sort': 1, 'neon-swarm': 1, 'corrupt-pet': 1,
